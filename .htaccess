@@ -1,0 +1,5 @@
+# URL đẹp (tùy chọn): /bai-viet/than-so-hoc-la-gi  ->  /bai-viet.php?slug=than-so-hoc-la-gi
+# Cần bật mod_rewrite trong Apache/XAMPP.
+RewriteEngine On
+RewriteRule ^bai-viet/([a-z0-9-]+)/?$ bai-viet.php?slug=$1 [L,QSA]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
