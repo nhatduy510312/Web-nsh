@@ -44,10 +44,26 @@ function formatDate($ymd){
 |--------------------------------------------------------------------------
 */
 
-$full_name    = $_POST['full_name'];
-$nickname     = trim($_POST['nickname'] ?? '');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    exit('Phương thức không hợp lệ.');
+}
+
+// Chỉ nhận chuỗi ở các trường đơn và chặn dữ liệu quá lớn trước khi xử lý.
+$limits = ['full_name' => 200, 'nickname' => 100, 'solar_birth' => 20, 'document_birth' => 20, 'pinnacle_date' => 20];
+foreach ($limits as $field => $limit) {
+    $value = $_POST[$field] ?? '';
+    if (!is_string($value) || strlen($value) > $limit) {
+        http_response_code(422);
+        exit('Dữ liệu gửi lên không hợp lệ.');
+    }
+    $_POST[$field] = $value;
+}
+
+$full_name    = trim($_POST['full_name']);
+$nickname     = trim($_POST['nickname']);
 $solar_raw    = $_POST['solar_birth'];
-$document_raw = trim($_POST['document_birth'] ?? '');
+$document_raw = trim($_POST['document_birth']);
 
 $solar_birth    = parseDateInput($solar_raw);
 $document_birth = $document_raw !== '' ? parseDateInput($document_raw) : null;

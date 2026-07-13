@@ -40,7 +40,8 @@ if ($name === '') $name = 'KetQua';
 
 // 5) Gọi wkhtmltopdf
 $cmd = escapeshellarg($WKHTMLTOPDF)
-     . ' --print-media-type --enable-local-file-access --quiet'
+     // Báo cáo đã render sẵn; không cần JavaScript hay đọc file cục bộ.
+     . ' --print-media-type --disable-javascript --disable-local-file-access --quiet'
      . ' --page-size A4'
      . ' --margin-top 12mm --margin-bottom 16mm --margin-left 10mm --margin-right 10mm'
      . ' --footer-center "Trang [page] / [topage]"'
@@ -57,18 +58,9 @@ if (!file_exists($tmpPdf) || filesize($tmpPdf) < 600) {
     @unlink($tmpHtml);
     @unlink($tmpPdf);
     http_response_code(500);
-    header('Content-Type: text/html; charset=utf-8');
-    echo '<div style="font-family:sans-serif;max-width:640px;margin:40px auto;line-height:1.6">';
-    echo '<h3>Không tạo được PDF</h3>';
-    echo '<p>Hãy kiểm tra lại đường dẫn <code>wkhtmltopdf</code> trong file <code>export_pdf.php</code> '
-       . '(biến <code>$WKHTMLTOPDF</code>), và chắc chắn máy chủ đã cài wkhtmltopdf.</p>';
-    echo '<p>Đường dẫn đang dùng: <code>' . htmlspecialchars($WKHTMLTOPDF) . '</code></p>';
-    if (!empty($output)) {
-        echo '<p>Thông báo từ wkhtmltopdf:</p><pre style="white-space:pre-wrap;background:#f5f5f5;padding:12px;border-radius:8px">'
-           . htmlspecialchars(implode("\n", $output)) . '</pre>';
-    }
-    echo '</div>';
-    exit;
+    error_log('PDF generation failed (exit code ' . $code . '): ' . implode("\n", $output));
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Không thể tạo PDF lúc này. Vui lòng thử lại sau.');
 }
 
 header('Content-Type: application/pdf');

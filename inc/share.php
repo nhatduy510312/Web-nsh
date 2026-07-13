@@ -23,7 +23,8 @@ function nsh_share_widget(array $d){
         'dob'  => (string)($d['dob'] ?? ''),
         'domain' => NSH_SITE_DOMAIN,
         'url'  => NSH_SITE_HOME,
-    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    // Payload nằm trong thẻ <script>; mã hoá ký tự HTML để chặn script breakout.
+    ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
     echo '<script>window.NSH_SHARE = ' . $payload . ';</script>';
 

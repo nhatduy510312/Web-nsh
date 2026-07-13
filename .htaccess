@@ -3,3 +3,15 @@
 RewriteEngine On
 RewriteRule ^bai-viet/([a-z0-9-]+)/?$ bai-viet.php?slug=$1 [L,QSA]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Không cho liệt kê thư mục khi thiếu file index.
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # Chỉ bật HSTS khi website luôn chạy HTTPS.
+    Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
