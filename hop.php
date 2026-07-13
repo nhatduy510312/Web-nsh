@@ -183,14 +183,14 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
         <label>Họ tên <span class="note">— không bắt buộc</span></label>
         <input type="text" name="name_a" value="<?= nshHopEsc($nameA) ?>" placeholder="Ví dụ: Lan">
         <label>Ngày sinh (dương lịch)</label>
-        <input type="text" name="dob_a" value="<?= nshHopEsc($dobA) ?>" placeholder="dd/mm/yyyy" pattern="\d{2}/\d{2}/\d{4}" required>
+        <input type="text" name="dob_a" value="<?= nshHopEsc($dobA) ?>" placeholder="dd/mm/yyyy" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
       </div>
       <div class="pcol">
         <h3>Người thứ hai</h3>
         <label>Họ tên <span class="note">— không bắt buộc</span></label>
         <input type="text" name="name_b" value="<?= nshHopEsc($nameB) ?>" placeholder="Ví dụ: Minh">
         <label>Ngày sinh (dương lịch)</label>
-        <input type="text" name="dob_b" value="<?= nshHopEsc($dobB) ?>" placeholder="dd/mm/yyyy" pattern="\d{2}/\d{2}/\d{4}" required>
+        <input type="text" name="dob_b" value="<?= nshHopEsc($dobB) ?>" placeholder="dd/mm/yyyy" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
       </div>
     </div>
     <button class="btn" type="submit">Xem độ hợp</button>

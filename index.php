@@ -245,7 +245,7 @@ h1{
             <div class="field">
                 <label>Ngày sinh dương lịch</label>
                 <input type="text" name="solar_birth" placeholder="dd/mm/yyyy"
-                    pattern="\d{2}/\d{2}/\d{4}" title="Nhập theo định dạng dd/mm/yyyy" required>
+                    pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
             </div>
 
             <div class="field">
@@ -253,7 +253,7 @@ h1{
                     <span class="label-note">— để trống nếu trùng ngày dương lịch</span>
                 </label>
                 <input type="text" name="document_birth" placeholder="dd/mm/yyyy"
-                    pattern="\d{2}/\d{2}/\d{4}" title="Nhập theo định dạng dd/mm/yyyy">
+                    pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991">
             </div>
 
             <div class="divider field">
@@ -286,7 +286,7 @@ h1{
                     </div>
                     <div class="field">
                         <label>Ngày sinh (dương lịch)</label>
-                        <input type="text" name="dob_a" placeholder="dd/mm/yyyy" pattern="\d{2}/\d{2}/\d{4}" required>
+                        <input type="text" name="dob_a" placeholder="dd/mm/yyyy" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
                     </div>
                 </div>
                 <div class="pcol">
@@ -297,7 +297,7 @@ h1{
                     </div>
                     <div class="field">
                         <label>Ngày sinh (dương lịch)</label>
-                        <input type="text" name="dob_b" placeholder="dd/mm/yyyy" pattern="\d{2}/\d{2}/\d{4}" required>
+                        <input type="text" name="dob_b" placeholder="dd/mm/yyyy" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
                     </div>
                 </div>
             </div>
@@ -315,7 +315,7 @@ h1{
             <div class="field">
                 <label>Ngày sinh dương lịch</label>
                 <input type="text" name="solar_birth" placeholder="dd/mm/yyyy"
-                    pattern="\d{2}/\d{2}/\d{4}" title="Nhập theo định dạng dd/mm/yyyy" required>
+                    pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
             </div>
 
             <div class="field">
