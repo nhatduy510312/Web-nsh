@@ -197,6 +197,61 @@ h1{
 .btn:hover{ transform:translateY(-2px); box-shadow:0 18px 30px -10px rgba(74,63,140,.6); }
 .btn:active{ transform:translateY(0); }
 
+/* Popup giới thiệu Ghé cafe */
+.cafe-popup{
+    position:fixed;
+    z-index:1000;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(20,29,16,.68);
+    backdrop-filter:blur(4px);
+}
+.cafe-popup[hidden]{ display:none; }
+.cafe-popup__dialog{
+    position:relative;
+    width:min(420px,100%);
+    max-height:calc(100vh - 40px);
+    overflow:auto;
+    border-radius:20px;
+    background:#fffdf8;
+    box-shadow:0 24px 70px rgba(0,0,0,.4);
+    animation:cafe-popup-in .28s ease-out;
+}
+.cafe-popup__close{
+    position:absolute;
+    z-index:1;
+    top:12px;
+    right:12px;
+    width:38px;
+    height:38px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    color:#fff;
+    background:rgba(28,37,20,.82);
+    cursor:pointer;
+    font-size:25px;
+    line-height:1;
+}
+.cafe-popup__image{ display:block; width:100%; height:auto; }
+.cafe-popup__action{
+    position:absolute;
+    right:16px;
+    bottom:16px;
+    z-index:1;
+    padding:10px 18px;
+    border-radius:999px;
+    color:#fff;
+    background:#53622d;
+    text-decoration:none;
+    font-weight:600;
+    box-shadow:0 5px 16px rgba(0,0,0,.3);
+}
+@keyframes cafe-popup-in{ from{ opacity:0; transform:translateY(12px) scale(.97); } to{ opacity:1; transform:none; } }
+
 @media (max-width:540px){
     .card{ padding:34px 24px 30px; border-radius:20px; }
     h1{ font-size:33px; }
@@ -205,6 +260,14 @@ h1{
 </head>
 
 <body>
+
+<div class="cafe-popup" id="cafe-popup" role="dialog" aria-modal="true" aria-label="Quảng cáo Ghé cafe hương nội Đà Lạt" hidden>
+    <div class="cafe-popup__dialog">
+        <button class="cafe-popup__close" type="button" aria-label="Đóng popup" data-close-popup>&times;</button>
+        <img class="cafe-popup__image" src="img/ghe-cafe-popup.jpg" alt="Ghé cafe hương nội Đà Lạt">
+        <a class="cafe-popup__action" href="https://maps.app.goo.gl/c7n5D3a8AnuxaC2G7" target="_blank" rel="noopener">Xem chỉ đường</a>
+    </div>
+</div>
 
 <div class="orbit a"></div>
 <div class="orbit b"></div>
@@ -347,6 +410,29 @@ h1{
 </footer>
 
 <script>
+const cafePopup = document.getElementById('cafe-popup');
+const closeCafePopup = function(){ cafePopup.hidden = true; };
+let showCafePopup = true;
+
+try {
+    showCafePopup = sessionStorage.getItem('gheCafePopupSeen') !== '1';
+    if (showCafePopup) sessionStorage.setItem('gheCafePopupSeen', '1');
+} catch (error) {
+    // Nếu trình duyệt chặn sessionStorage, popup vẫn hiển thị bình thường.
+}
+
+cafePopup.hidden = !showCafePopup;
+
+if (showCafePopup) {
+    cafePopup.querySelector('[data-close-popup]').addEventListener('click', closeCafePopup);
+    cafePopup.addEventListener('click', function(event){
+        if (event.target === cafePopup) closeCafePopup();
+    });
+    document.addEventListener('keydown', function(event){
+        if (event.key === 'Escape') closeCafePopup();
+    });
+}
+
 document.querySelectorAll('.tab-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
         document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
