@@ -2,18 +2,11 @@
 <html lang="vi">
 
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ME8DVYGLPZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-ME8DVYGLPZ');
-</script>
+<?php require_once __DIR__ . '/inc/analytics.php'; nsh_analytics(); ?>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <title>Gợi ý đặt tên — Nhân Số Học</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,7 +161,7 @@ h1{
         <p style="margin:14px 0 0;text-align:center;font-size:14.5px"><a href="index.php" style="color:var(--violet);font-weight:600;text-decoration:none">Trang chủ</a> &nbsp;·&nbsp; <a href="hop.php" style="color:var(--violet);font-weight:600;text-decoration:none">Tra độ hợp đôi</a> &nbsp;·&nbsp; <a href="kien-thuc.php" style="color:var(--violet);font-weight:600;text-decoration:none">Kiến thức</a></p>
     </div>
 
-    <form action="goi-y-ten-calculate.php" method="post">
+    <form action="goi-y-ten-calculate.php" method="post" data-nsh-event="name_suggestion_started">
 
         <div class="field">
             <label>Ngày sinh dương lịch</label>

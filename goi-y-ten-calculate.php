@@ -127,8 +127,10 @@ for($n = 1; $n <= 9; $n++){
 <html lang="vi">
 
 <head>
+<?php require_once __DIR__ . '/inc/analytics.php'; nsh_analytics(); ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <title>Gợi ý đặt tên — Nhân Số Học</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -491,5 +493,6 @@ h3{ font-family:'Playfair Display',Georgia,serif; font-size:20px; margin:30px 0 
 </script>
 <?php endif; ?>
 
+<?php if($solar_birth): ?><script>if (window.nshTrack) window.nshTrack('name_suggestion_completed');</script><?php endif; ?>
 </body>
 </html>

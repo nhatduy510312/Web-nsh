@@ -2,18 +2,11 @@
 <html lang="vi">
 
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ME8DVYGLPZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-ME8DVYGLPZ');
-</script>
+<?php require_once __DIR__ . '/inc/analytics.php'; nsh_analytics(); ?>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <title>Nhân Số Học: Tra Cứu Con Số Chủ Đạo Miễn Phí</title>
 <meta name="description" content="Tra cứu Nhân Số Học miễn phí theo ngày sinh và họ tên: con số chủ đạo, biểu đồ ngày sinh, năm cá nhân, độ hợp đôi và gợi ý đặt tên.">
 <link rel="canonical" href="https://nsh.ghecoffeedl.io.vn/">
@@ -293,7 +286,7 @@ h1{
 
     <!-- Tab 1: Tra cứu thần số học đầy đủ -->
     <div class="tab-panel active" id="panel-calc">
-        <form action="calculate.php" method="post">
+        <form action="calculate.php" method="post" data-nsh-event="calculation_started">
 
             <div class="field">
                 <label>Họ tên</label>
@@ -341,7 +334,7 @@ h1{
     <div class="tab-panel" id="panel-hop">
         <p class="label-note" style="text-align:center;margin:0 0 4px;">Nhập ngày sinh của hai người để xem mức độ hài hòa năng lượng giữa hai con số chủ đạo</p>
 
-        <form action="hop.php" method="post">
+        <form action="hop.php" method="post" data-nsh-event="compatibility_started">
             <div class="two-col">
                 <div class="pcol">
                     <h3>Người thứ nhất</h3>
@@ -375,7 +368,7 @@ h1{
     <div class="tab-panel" id="panel-ten">
         <p class="label-note" style="text-align:center;margin:0 0 4px;">Tìm những con số còn thiếu trong biểu đồ ngày sinh, và chữ cái nên có trong tên để bổ sung</p>
 
-        <form action="goi-y-ten-calculate.php" method="post">
+        <form action="goi-y-ten-calculate.php" method="post" data-nsh-event="name_suggestion_started">
 
             <div class="field">
                 <label>Ngày sinh dương lịch</label>

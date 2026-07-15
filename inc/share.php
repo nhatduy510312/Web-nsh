@@ -210,6 +210,7 @@ function nsh_share_widget(array $d){
   }
 
   window.nshShareOpen = function(){
+    if(window.nshTrack) window.nshTrack('share_card_opened', {report_type:'numerology'});
     document.getElementById('nshShOvl').classList.add('on');
     var fb=document.getElementById('nshShFb'), za=document.getElementById('nshShZalo');
     if(fb) fb.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(S.url||'');
@@ -228,6 +229,7 @@ function nsh_share_widget(array $d){
   function getBlob(cb){ document.getElementById('nshShCanvas').toBlob(cb,'image/png',0.95); }
 
   window.nshShareDownload = function(){
+    if(window.nshTrack) window.nshTrack('share_image_downloaded', {report_type:'numerology'});
     if(!drawn) draw();
     var a=document.createElement('a');
     a.download='nhan-so-hoc-'+((S.name||'ket-qua').replace(/\s+/g,'-'))+'.png';
@@ -236,6 +238,7 @@ function nsh_share_widget(array $d){
   };
 
   window.nshShareNative = function(){
+    if(window.nshTrack) window.nshTrack('share_native_clicked', {report_type:'numerology'});
     if(!drawn) draw();
     getBlob(function(blob){
       if(!blob){ window.nshShareDownload(); return; }
@@ -250,6 +253,7 @@ function nsh_share_widget(array $d){
   };
 
   window.nshShareCaption = function(btn){
+    if(window.nshTrack) window.nshTrack('share_caption_copied', {report_type:'numerology'});
     var t=caption();
     var done=function(){ if(btn){ var o=btn.textContent; btn.textContent='Đã sao chép!'; setTimeout(function(){btn.textContent=o;},1600);} };
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(done); }

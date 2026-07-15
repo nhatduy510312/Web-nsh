@@ -223,8 +223,10 @@ $pinnacle_svg = $pinnacle_data ? renderPinnacleChartSvg($pinnacle_data) : null;
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<?php require_once __DIR__ . '/inc/analytics.php'; nsh_analytics(); ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <title>Kết quả</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1015,7 +1017,10 @@ details.interpret-item.wl-tile > summary::before{ display:none; }
     var btn  = document.getElementById('btn-export');
     var form = document.getElementById('pdf-form');
     if(btn && form){
-        btn.addEventListener('click', function(){ form.submit(); });
+        btn.addEventListener('click', function(){
+            if (window.nshTrack) window.nshTrack('pdf_export_clicked', {report_type: 'numerology'});
+            form.submit();
+        });
     }
 
     // Dự phòng: nếu người dùng tự bấm Ctrl/Cmd + P thì mở hết mục rồi in
@@ -1035,5 +1040,6 @@ details.interpret-item.wl-tile > summary::before{ display:none; }
 })();
 </script>
 
+<script>if (window.nshTrack) window.nshTrack('calculation_completed', {report_type: 'numerology'});</script>
 </body>
 </html>

@@ -33,8 +33,10 @@ function nsh_render_head(array $m) {
     ?><!doctype html>
 <html lang="vi">
 <head>
+<?php require_once __DIR__ . '/analytics.php'; nsh_analytics(); ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="<?= nsh_esc(NSH_BASE_URL . '/img/favicon.svg') ?>" type="image/svg+xml">
 <title><?= nsh_esc($title) ?></title>
 <meta name="description" content="<?= nsh_esc($description) ?>">
 <link rel="canonical" href="<?= nsh_esc($canonical) ?>">

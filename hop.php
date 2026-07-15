@@ -95,8 +95,10 @@ $metaDesc  = 'Nhập ngày sinh của hai người để xem con số chủ đ�
 ?><!doctype html>
 <html lang="vi">
 <head>
+<?php require_once __DIR__ . '/inc/analytics.php'; nsh_analytics(); ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <title><?= nshHopEsc($metaTitle) ?></title>
 <meta name="description" content="<?= nshHopEsc($metaDesc) ?>">
 <link rel="canonical" href="<?= nshHopEsc(NSH_SITE_HOME . '/hop.php') ?>">
@@ -176,7 +178,7 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
     <div class="rule"></div>
   </div>
 
-  <form method="post" class="card">
+  <form method="post" class="card" data-nsh-event="compatibility_started">
     <div class="two">
       <div class="pcol">
         <h3>Người thứ nhất</h3>
@@ -303,14 +305,15 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
     }
     function cap(){return 'Độ hợp thần số học của bọn mình: '+S.level+'! Tra thử cặp của bạn tại '+S.url;}
     window.nshHopShareOpen=function(){
+      if(window.nshTrack) window.nshTrack('share_card_opened',{report_type:'compatibility'});
       document.getElementById('nshHopOvl').classList.add('on');
       var go=function(){if(!drawn)draw();};
       if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('700 80px "Playfair Display"'),document.fonts.load('600 30px "Be Vietnam Pro"')]).then(function(){(document.fonts.ready||Promise.resolve()).then(go);}).catch(go);setTimeout(go,600);}else{go();}
     };
     window.nshHopShareClose=function(){document.getElementById('nshHopOvl').classList.remove('on');};
-    window.nshHopShareDownload=function(){if(!drawn)draw();var a=document.createElement('a');a.download='do-hop-than-so-hoc.png';a.href=document.getElementById('nshHopCanvas').toDataURL('image/png');a.click();};
-    window.nshHopShareNative=function(){if(!drawn)draw();document.getElementById('nshHopCanvas').toBlob(function(b){if(!b){window.nshHopShareDownload();return;}var f=new File([b],'do-hop-than-so-hoc.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:cap(),title:'Độ hợp đôi'}).catch(function(){});}else{window.nshHopShareDownload();alert('Ảnh đã được tải về máy. Bạn hãy đăng lên Facebook/Zalo kèm caption nhé!');}},'image/png',0.95);};
-    window.nshHopShareCaption=function(btn){var t=cap();var d=function(){if(btn){var o=btn.textContent;btn.textContent='Đã sao chép!';setTimeout(function(){btn.textContent=o;},1600);}};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(d);}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);d();}};
+    window.nshHopShareDownload=function(){if(window.nshTrack)window.nshTrack('share_image_downloaded',{report_type:'compatibility'});if(!drawn)draw();var a=document.createElement('a');a.download='do-hop-than-so-hoc.png';a.href=document.getElementById('nshHopCanvas').toDataURL('image/png');a.click();};
+    window.nshHopShareNative=function(){if(window.nshTrack)window.nshTrack('share_native_clicked',{report_type:'compatibility'});if(!drawn)draw();document.getElementById('nshHopCanvas').toBlob(function(b){if(!b){window.nshHopShareDownload();return;}var f=new File([b],'do-hop-than-so-hoc.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f],text:cap(),title:'Độ hợp đôi'}).catch(function(){});}else{window.nshHopShareDownload();alert('Ảnh đã được tải về máy. Bạn hãy đăng lên Facebook/Zalo kèm caption nhé!');}},'image/png',0.95);};
+    window.nshHopShareCaption=function(btn){if(window.nshTrack)window.nshTrack('share_caption_copied',{report_type:'compatibility'});var t=cap();var d=function(){if(btn){var o=btn.textContent;btn.textContent='Đã sao chép!';setTimeout(function(){btn.textContent=o;},1600);}};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(d);}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);d();}};
   })();
   </script>
 
@@ -321,5 +324,6 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
     <a href="index.php">← Tra cứu thần số học đầy đủ</a> &nbsp;·&nbsp; <a href="kien-thuc.php">Kiến thức</a>
   </div>
 </div>
+<?php if ($result): ?><script>if (window.nshTrack) window.nshTrack('compatibility_completed');</script><?php endif; ?>
 </body>
 </html>
