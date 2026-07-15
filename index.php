@@ -14,7 +14,9 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nhân Số Học</title>
+<title>Nhân Số Học: Tra Cứu Con Số Chủ Đạo Miễn Phí</title>
+<meta name="description" content="Tra cứu Nhân Số Học miễn phí theo ngày sinh và họ tên: con số chủ đạo, biểu đồ ngày sinh, năm cá nhân, độ hợp đôi và gợi ý đặt tên.">
+<link rel="canonical" href="https://nsh.ghecoffeedl.io.vn/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

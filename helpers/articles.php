@@ -515,4 +515,5 @@ if (!empty($nshData['pinnacle'])) {
     ];
 }
 
-return array_merge($NSH_STATIC, $NSH_NUMBER_PAGES, $NSH_MORE_PAGES);
+$NSH_SEASONAL_PAGES = require __DIR__ . '/seo_2026.php';
+return array_merge($NSH_STATIC, $NSH_NUMBER_PAGES, $NSH_MORE_PAGES, $NSH_SEASONAL_PAGES);

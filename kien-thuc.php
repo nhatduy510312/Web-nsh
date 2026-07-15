@@ -28,13 +28,15 @@ nsh_render_head([
 <?php
 // Phân nhóm bài theo slug để danh mục gọn gàng
 function nsh_group_of($slug) {
+    if ($slug === 'nam-ca-nhan-nam-2026') return 'Năm cá nhân 2026';
+    if (strpos($slug, 'nam-ca-nhan-') === 0 && strpos($slug, '-nam-2026') !== false) return 'Năm cá nhân 2026';
     if (strpos($slug, 'so-chu-dao-') === 0)     return 'Con số chủ đạo';
     if (strpos($slug, 'nam-ca-nhan-so-') === 0) return 'Năm cá nhân';
     if (in_array($slug, ['bieu-do-ngay-sinh-la-gi','mui-ten-bieu-do-ngay-sinh','mui-ten-trong-bieu-do-ngay-sinh','dinh-cao-than-so-hoc'])) return 'Biểu đồ ngày sinh';
     if (in_array($slug, ['so-linh-hon','so-bieu-dat'])) return 'Tên & các chỉ số khác';
     return 'Tổng quan & hướng dẫn';
 }
-$nshGroupsOrder = ['Tổng quan & hướng dẫn', 'Con số chủ đạo', 'Biểu đồ ngày sinh', 'Năm cá nhân', 'Tên & các chỉ số khác'];
+$nshGroupsOrder = ['Tổng quan & hướng dẫn', 'Con số chủ đạo', 'Biểu đồ ngày sinh', 'Năm cá nhân 2026', 'Năm cá nhân', 'Tên & các chỉ số khác'];
 $nshByGroup = [];
 foreach ($articles as $slug => $a) { $nshByGroup[nsh_group_of($slug)][$slug] = $a; }
 ?>
@@ -44,7 +46,7 @@ foreach ($articles as $slug => $a) { $nshByGroup[nsh_group_of($slug)][$slug] = $
   <h2 style="margin-top:1.8em"><?= nsh_esc($g) ?></h2>
   <div class="nsh-grid">
     <?php foreach ($nshByGroup[$g] as $slug => $a): ?>
-      <a class="nsh-art-card" href="<?= nsh_esc(NSH_BASE_URL . '/bai-viet.php?slug=' . $slug) ?>">
+      <a class="nsh-art-card" href="<?= nsh_esc(nsh_article_url($slug)) ?>">
         <h2><?= nsh_esc($a['title']) ?></h2>
         <p><?= nsh_esc($a['intro']) ?></p>
       </a>

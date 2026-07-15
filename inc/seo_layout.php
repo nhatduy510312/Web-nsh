@@ -13,6 +13,11 @@ if (!defined('NSH_ZALO'))      define('NSH_ZALO', '0705 926 614');
 
 function nsh_esc($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 
+/** URL chuẩn cho bài viết, tránh phân tán tín hiệu SEO giữa URL đẹp và URL query. */
+function nsh_article_url($slug) {
+    return NSH_BASE_URL . '/bai-viet/' . rawurlencode((string)$slug);
+}
+
 /**
  * In phần <head> + mở <body> + thanh điều hướng.
  * $m = mảng cấu hình: title, description, canonical, type ('article'|'website'),

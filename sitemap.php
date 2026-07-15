@@ -22,7 +22,7 @@ nsh_url(NSH_BLOG_URL,  date('Y-m-d'), '0.7', 'weekly');
 nsh_url(NSH_BASE_URL . '/hop.php', date('Y-m-d'), '0.8', 'monthly');
 
 foreach ($articles as $slug => $a) {
-    nsh_url(NSH_BASE_URL . '/bai-viet.php?slug=' . $slug, $a['updated'] ?? date('Y-m-d'), '0.8', 'monthly');
+    nsh_url(nsh_article_url($slug), $a['updated'] ?? date('Y-m-d'), '0.8', 'monthly');
 }
 
 echo '</urlset>';
