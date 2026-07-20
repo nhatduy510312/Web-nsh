@@ -1,11 +1,16 @@
 # URL đẹp (tùy chọn): /bai-viet/than-so-hoc-la-gi  ->  /bai-viet.php?slug=than-so-hoc-la-gi
 # Cần bật mod_rewrite trong Apache/XAMPP.
 RewriteEngine On
+# Chuyển URL query cũ sang URL đẹp; điều kiện THE_REQUEST giúp tránh vòng lặp
+# khi Apache nội bộ rewrite URL đẹp về bai-viet.php?slug=... .
+RewriteCond %{THE_REQUEST} \s/+bai-viet\.php\?slug=([a-z0-9-]+) [NC]
+RewriteRule ^bai-viet\.php$ /bai-viet/%1? [R=301,L,NE]
 RewriteRule ^bai-viet/([a-z0-9-]+)/?$ bai-viet.php?slug=$1 [L,QSA]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
 # Không cho liệt kê thư mục khi thiếu file index.
 Options -Indexes
+AddType 'text/plain; charset=UTF-8' .txt
 
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"

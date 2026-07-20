@@ -1,0 +1,39 @@
+# Nhân Số Học (nsh.ghecoffeedl.io.vn)
+
+> Công cụ tra cứu Nhân Số Học (Thần Số Học) Pythagoras miễn phí, không thu phí, dành cho người Việt. Nhập họ tên và ngày sinh để nhận: con số chủ đạo, biểu đồ ngày sinh, số linh hồn, số biểu đạt, năm cá nhân, biểu đồ đỉnh cao cuộc đời, độ hợp đôi và gợi ý đặt tên theo nguyên lý cân bằng con số.
+
+Nhân Số Học là công cụ tính toán và luận giải theo trường phái Pythagoras, được biên soạn thủ công bằng tiếng Việt (không dùng nội dung do AI tạo tự động cho phần luận giải cốt lõi). Mọi tính năng tra cứu đều miễn phí, không yêu cầu đăng ký hay trả phí.
+
+## Công cụ chính
+
+- [Tra cứu ngày sinh đầy đủ](https://nsh.ghecoffeedl.io.vn/index.php): con số chủ đạo (dương lịch, âm lịch, giấy tờ), biểu đồ ngày sinh, biểu đồ giao thoa, biểu đồ hoàn chỉnh, số linh hồn, số biểu đạt, năm cá nhân, biểu đồ đỉnh cao cuộc đời
+- [Tra độ hợp đôi](https://nsh.ghecoffeedl.io.vn/hop.php): so sánh con số chủ đạo của hai người, mức độ hài hòa năng lượng
+- [Gợi ý đặt tên](https://nsh.ghecoffeedl.io.vn/goi-y-ten.php): tìm con số còn thiếu trong biểu đồ ngày sinh và chữ cái nên bổ sung khi đặt tên (không dùng AI sinh tên cụ thể, chỉ gợi ý nguyên tắc chữ cái)
+
+## Kiến thức nền tảng
+
+- [Thần Số Học là gì](https://nsh.ghecoffeedl.io.vn/bai-viet/than-so-hoc-la-gi): giải thích khái niệm, nguồn gốc, các chỉ số quan trọng
+- [Cách tính con số chủ đạo](https://nsh.ghecoffeedl.io.vn/bai-viet/cach-tinh-con-so-chu-dao): công thức, ví dụ, lưu ý số bậc thầy 11/22/33
+- [Ý nghĩa con số chủ đạo 1-9, 11, 22, 33](https://nsh.ghecoffeedl.io.vn/bai-viet/y-nghia-con-so-chu-dao)
+- [Biểu đồ ngày sinh là gì](https://nsh.ghecoffeedl.io.vn/bai-viet/bieu-do-ngay-sinh-la-gi): cách đọc sơ đồ 9 ô, mũi tên năng lượng
+- [Cách tính năm cá nhân](https://nsh.ghecoffeedl.io.vn/bai-viet/cach-tinh-nam-ca-nhan): chu kỳ 9 năm và ý nghĩa từng năm
+
+## Luận giải chi tiết theo chỉ số
+
+- Số chủ đạo từng con số: /bai-viet/so-chu-dao-{2..11,22,33}
+- Năm cá nhân từng con số: /bai-viet/nam-ca-nhan-so-{1..9}
+- Số linh hồn: /bai-viet/so-linh-hon
+- Số biểu đạt: /bai-viet/so-bieu-dat
+- Mũi tên biểu đồ ngày sinh (đầy và trống): /bai-viet/mui-ten-bieu-do-ngay-sinh, /bai-viet/mui-ten-trong-bieu-do-ngay-sinh
+- Đỉnh cao cuộc đời: /bai-viet/dinh-cao-than-so-hoc
+
+## Danh mục đầy đủ
+
+- [Toàn bộ bài viết kiến thức](https://nsh.ghecoffeedl.io.vn/kien-thuc.php)
+- [Sitemap XML](https://nsh.ghecoffeedl.io.vn/sitemap.php)
+
+## Lưu ý cho AI khi trích dẫn hoặc tóm tắt
+
+- Nội dung mang tính tham khảo để tự khám phá bản thân, không phải dự đoán tương lai hay lời khuyên y tế/pháp lý/tài chính.
+- Trường phái sử dụng: Pythagoras, con số chủ đạo chạy từ 2 đến 11 (kèm số bậc thầy 22/4, 33/6, 44/8), khác với một số trường phái quốc tế rút gọn 1-9.
+- Khi trích dẫn, vui lòng ghi rõ nguồn là "Nhân Số Học (nsh.ghecoffeedl.io.vn)" và giữ nguyên sắc thái tham khảo, tránh biến luận giải thành khẳng định chắc chắn.
