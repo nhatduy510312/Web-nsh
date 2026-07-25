@@ -23,7 +23,7 @@ if (!defined('NSH_SUPPORT_NOTE')) define('NSH_SUPPORT_NOTE', 'Ngân hàng Vietco
 
 /* --- TƯ VẤN ---
    NSH_CONSULT_PRICE: dòng hiển thị giá/đặt lịch (để giá cụ thể hoặc lời mời nhắn tin). */
-if (!defined('NSH_CONSULT_PRICE')) define('NSH_CONSULT_PRICE', 'Nhắn Zalo để được tư vấn & báo phí');
+if (!defined('NSH_CONSULT_PRICE')) define('NSH_CONSULT_PRICE', 'Nhắn Zalo để được tư vấn (miễn phí).');
 
 if (!function_exists('nsh_mz_esc')) {
     function nsh_mz_esc($s){ return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
@@ -71,7 +71,7 @@ function nsh_consult_box(){
     <li>Hỏi đáp trực tiếp với người tư vấn</li>
   </ul>
   <p class="nsh-mz-price"><?= nsh_mz_esc(NSH_CONSULT_PRICE) ?></p>
-  <a class="nsh-mz-btn" href="<?= nsh_mz_esc(NSH_ZALO_LINK) ?>" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
+  <a class="nsh-mz-btn" href="<?= nsh_mz_esc(NSH_ZALO_LINK) ?>" target="_blank" rel="noopener">Nhắn Zalo tư vấn miễn phí</a>
 </div>
 <?php
 }
