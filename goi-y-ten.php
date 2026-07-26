@@ -165,7 +165,7 @@ h1{
 
         <div class="field">
             <label>Ngày sinh dương lịch</label>
-            <input type="text" name="solar_birth" placeholder="dd/mm/yyyy"
+            <input type="text" name="solar_birth" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="bday" maxlength="10" enterkeyhint="go"
                 pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
         </div>
 
@@ -182,6 +182,8 @@ h1{
     </form>
 
 </div>
+
+<?php require_once __DIR__ . '/inc/support.php'; nsh_zalo_float(); ?>
 
 </body>
 </html>

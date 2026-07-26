@@ -7,7 +7,7 @@
 | các con số còn thiếu để tên gọi bổ sung vào, theo tiêu chuẩn:
 |
 |   Số 1: cần đủ 2 lần
-|   Số 2: Nữ cần đủ 1 lần, Nam cần đủ 2 lần
+|   Số 2: cần đủ 2 lần
 |   Số 3: cần 1 hoặc 2 lần (tối thiểu 1, tối đa 2)
 |   Số 4-9: mỗi số cần đủ 1 lần
 |
@@ -26,7 +26,7 @@ define('NSH_NAME_DIGIT3_MIN', 1);
 function nshNameTargetCounts($gender){
     return [
         1 => 2,
-        2 => ($gender === 'male') ? 2 : 1,
+        2 => 2,
         3 => NSH_NAME_DIGIT3_MIN,
         4 => 1,
         5 => 1,

@@ -1,4 +1,5 @@
 <?php
+header('Cache-Control: no-store, private');
 
 include 'config.php';
 include 'helpers/Numerology.php';
@@ -162,16 +163,18 @@ $complete_name_number = ($soul_number !== null || $expr_number !== null)
     ? reduceNameNumber(($soul_number ?? 0) + ($expr_number ?? 0))
     : null;
 
-// Cân bằng biểu đồ hoàn chỉnh: số bị dư và số còn thiếu (0 lần)
-// Ngưỡng "dư": số 1 và 2 cần xuất hiện từ 3 lần trở lên; số 3-9 chỉ cần từ 2 lần trở lên
+// Cân bằng biểu đồ hoàn chỉnh:
+// - Số 1 và 2 cần đủ 2 lần.
+// - Số 3-9 cần đủ 1 lần.
+// Số bị dư khi vượt mục tiêu tối thiểu; số chưa đủ lưu kèm số lần cần bổ sung.
 $balance_excess  = [];   // [digit => số lần]
-$balance_missing = [];   // [digit]
+$balance_missing = [];   // [digit => số lần cần bổ sung]
 if($complete_counts){
     for($n = 1; $n <= 9; $n++){
         $c = $complete_counts[$n];
-        $nguong = ($n === 1 || $n === 2) ? 3 : 2;
-        if($c == 0)            $balance_missing[] = $n;
-        elseif($c >= $nguong)  $balance_excess[$n] = $c;
+        $target = ($n === 1 || $n === 2) ? 2 : 1;
+        if($c < $target)       $balance_missing[$n] = $target - $c;
+        elseif($c > $target)   $balance_excess[$n] = $c;
     }
 }
 
@@ -673,6 +676,9 @@ details.interpret-item.wl-tile > summary::before{ display:none; }
 <hr>
 
 <h3>Biểu đồ giao thoa &amp; biểu đồ hoàn chỉnh</h3>
+<p class="note" style="text-align:center;margin:-4px 0 18px">
+    <a href="/bai-viet/bieu-do-giao-thoa-am-duong">Biểu đồ giao thoa âm–dương là gì? Xem cách tính và hướng dẫn đọc chi tiết →</a>
+</p>
 
 <div class="charts-row">
 <div class="chart-block">
@@ -752,12 +758,12 @@ details.interpret-item.wl-tile > summary::before{ display:none; }
 <?php endforeach; ?>
 <?php endif; ?>
 
-<?php /* Cân bằng biểu đồ: số dư (nhổ bớt) và số thiếu (điền số ảo) */ ?>
+<?php /* Cân bằng biểu đồ: số dư (nhổ bớt) và số chưa đủ (bổ sung) */ ?>
 <?php if($balance_excess || $balance_missing): ?>
 <h4 style="text-align:center;margin-top:24px;">Cân bằng biểu đồ <span class="note">(theo biểu đồ hoàn chỉnh)</span></h4>
 
 <?php if($balance_excess): ?>
-<p class="note" style="margin:8px 2px 4px;">Số bị <strong>dư</strong> (số 1, 2 từ 3 lần trở lên; số 3-9 từ 2 lần trở lên) — gợi ý hoạt động để nhổ bớt, cân bằng lại:</p>
+<p class="note" style="margin:8px 2px 4px;">Số bị <strong>dư</strong> (vượt mức đủ: số 1, 2 là 2 lần; số 3-9 là 1 lần) — gợi ý hoạt động để cân bằng lại:</p>
 <?php foreach($balance_excess as $digit => $cnt): ?>
 <?php $g = nshReduceExcess($digit); ?>
 <details class="interpret-item">
@@ -768,11 +774,11 @@ details.interpret-item.wl-tile > summary::before{ display:none; }
 <?php endif; ?>
 
 <?php if($balance_missing): ?>
-<p class="note" style="margin:14px 2px 4px;">Số còn <strong>thiếu</strong> (không có trong biểu đồ) — gợi ý hoạt động để bổ sung (điền số ảo):</p>
-<?php foreach($balance_missing as $digit): ?>
+<p class="note" style="margin:14px 2px 4px;">Số <strong>chưa đủ</strong> (số 1, 2 cần 2 lần; số 3-9 cần 1 lần) — gợi ý hoạt động để bổ sung:</p>
+<?php foreach($balance_missing as $digit => $need): ?>
 <?php $g = nshFillMissing($digit); ?>
 <details class="interpret-item">
-    <summary>Số <?= $digit ?> còn thiếu — nên bổ sung</summary>
+    <summary>Số <?= $digit ?> còn thiếu <?= $need ?> lần — nên bổ sung</summary>
     <div class="interpret-item-body"><?php if($g): ?><?= $g['html'] ?><?php else: ?><p class="note">Chưa có hướng dẫn.</p><?php endif; ?></div>
 </details>
 <?php endforeach; ?>

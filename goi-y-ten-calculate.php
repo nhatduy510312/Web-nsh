@@ -1,4 +1,5 @@
 <?php
+header('Cache-Control: no-store, private');
 
 include 'config.php';
 include 'helpers/BirthChart.php';
@@ -293,7 +294,7 @@ h3{ font-family:'Playfair Display',Georgia,serif; font-size:20px; margin:30px 0 
 
     <h3>Con số cần bổ sung khi đặt tên</h3>
     <?php if($missing_digits): ?>
-        <p class="note" style="margin-bottom:14px;">Chuẩn tham chiếu: số 1 cần đủ 2 lần · số 2 (<?= $gender_label ?>) cần đủ <?= $gender === 'male' ? 2 : 1 ?> lần · số 3 cần 1-2 lần · số 4-9 mỗi số cần đủ 1 lần.</p>
+        <p class="note" style="margin-bottom:14px;">Chuẩn tham chiếu: số 1 và số 2 đều cần đủ 2 lần · số 3 cần 1-2 lần · số 4-9 mỗi số cần đủ 1 lần.</p>
         <?php foreach($missing_digits as $digit => $need): ?>
             <?php $L = nshDigitLetterSuggestions($digit); ?>
             <div class="missing-item">
@@ -414,16 +415,17 @@ h3{ font-family:'Playfair Display',Georgia,serif; font-size:20px; margin:30px 0 
         return 11;
     }
 
-    // Ngưỡng "dư": số 1, 2 cần >=3 lần; số 3-9 cần >=2 lần. "Thiếu": 0 lần.
+    // Mức đủ: số 1, 2 cần 2 lần; số 3-9 cần 1 lần.
+    // Nếu chưa đạt, lưu cả con số và số lần còn thiếu.
     function renderBalance(total){
         var excess = [];
         var missing = [];
         for(var n = 1; n <= 9; n++){
             var c = total[n] || 0;
-            var threshold = (n === 1 || n === 2) ? 3 : 2;
-            if(c === 0){
-                missing.push(n);
-            }else if(c >= threshold){
+            var target = (n === 1 || n === 2) ? 2 : 1;
+            if(c < target){
+                missing.push({digit:n, need:target - c});
+            }else if(c > target){
                 excess.push(n);
             }
         }
@@ -436,7 +438,7 @@ h3{ font-family:'Playfair Display',Georgia,serif; font-size:20px; margin:30px 0 
         if(!excessNote || !excessList || !missingNote || !missingList || !emptyNote) return;
 
         if(excess.length){
-            excessNote.textContent = 'Số bị dư (số 1, 2 từ 3 lần trở lên; số 3-9 từ 2 lần trở lên) — nên hạn chế thêm vào tên:';
+            excessNote.textContent = 'Số bị dư (vượt mức đủ: số 1, 2 là 2 lần; số 3-9 là 1 lần) — nên hạn chế thêm vào tên:';
             excessList.innerHTML = excess.map(function(n){
                 var content = REDUCE_CONTENT[n];
                 var body = (content && content.html) ? content.html : '<p>Chưa có nội dung gợi ý cho số này.</p>';
@@ -448,11 +450,12 @@ h3{ font-family:'Playfair Display',Georgia,serif; font-size:20px; margin:30px 0 
         }
 
         if(missing.length){
-            missingNote.textContent = 'Số còn thiếu (không có trong biểu đồ) — nên bổ sung:';
-            missingList.innerHTML = missing.map(function(n){
+            missingNote.textContent = 'Số chưa đủ (số 1, 2 cần 2 lần; số 3-9 cần 1 lần) — nên bổ sung:';
+            missingList.innerHTML = missing.map(function(item){
+                var n = item.digit;
                 var content = FILL_CONTENT[n];
                 var body = (content && content.html) ? content.html : '<p>Chưa có nội dung gợi ý cho số này.</p>';
-                return '<details class="interpret-item is-missing"><summary>Số ' + n + ' còn thiếu — nên bổ sung</summary><div class="interpret-item-body">' + body + '</div></details>';
+                return '<details class="interpret-item is-missing"><summary>Số ' + n + ' còn thiếu ' + item.need + ' lần — nên bổ sung</summary><div class="interpret-item-body">' + body + '</div></details>';
             }).join('');
         }else{
             missingNote.textContent = '';

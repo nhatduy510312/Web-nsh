@@ -64,25 +64,25 @@ HTML,
     ['q'=>'Thần số học có chính xác không?', 'a'=>'Thần số học là công cụ tham khảo để khám phá bản thân, không phải khoa học dự đoán tương lai. Nhiều người thấy phần mô tả tính cách khá đúng, nhưng nên dùng nó như gợi ý để suy ngẫm thay vì chân lý tuyệt đối.'],
     ['q'=>'Tôi cần thông tin gì để tra cứu?', 'a'=>'Chỉ cần họ tên và ngày tháng năm sinh. Một số chỉ số dùng ngày sinh dương lịch, một số dùng tên — công cụ sẽ hướng dẫn bạn nhập đầy đủ.'],
   ],
-  'related'     => ['cach-tinh-con-so-chu-dao', 'bieu-do-ngay-sinh-la-gi', 'y-nghia-con-so-chu-dao'],
+  'related'     => ['cach-tinh-con-so-chu-dao', 'bieu-do-ngay-sinh-la-gi', 'than-so-hoc-tinh-yeu', 'nghe-nghiep-theo-than-so-hoc'],
 ],
 
 /* ===================================================================== */
 'cach-tinh-con-so-chu-dao' => [
   'title'       => 'Cách Tính Con Số Chủ Đạo (Số Đường Đời) Chuẩn Và Dễ Hiểu',
-  'description' => 'Hướng dẫn cách tính con số chủ đạo (số đường đời) từ ngày sinh kèm ví dụ cụ thể, lưu ý về số 11, 22, 33 và những lỗi thường gặp khi tính tay.',
+  'description' => 'Hướng dẫn cách tính con số chủ đạo theo đúng quy ước của công cụ: giữ số 10, 11, 22, 33, 44, kèm ví dụ và lỗi thường gặp.',
   'keyword'     => 'cách tính con số chủ đạo',
-  'updated'     => '2026-06-26',
+  'updated'     => '2026-07-26',
   'intro'       => 'Con số chủ đạo là chỉ số quan trọng nhất trong thần số học. Bài viết hướng dẫn cách tính chuẩn từ ngày sinh kèm ví dụ và những lưu ý hay bị nhầm.',
   'body'        => <<<HTML
 <p class="nsh-lead">Con số chủ đạo — còn gọi là <strong>số đường đời</strong> (Life Path Number) — được tính từ ngày tháng năm sinh và là con số quan trọng nhất trong thần số học. Cách tính rất đơn giản, bạn hoàn toàn làm tay được.</p>
 
 <h2>Công thức tính con số chủ đạo</h2>
-<p>Nguyên tắc: cộng tất cả các chữ số trong ngày sinh dương lịch lại với nhau, rồi tiếp tục rút gọn cho đến khi còn một chữ số duy nhất.</p>
+<p>Nguyên tắc: cộng tất cả các chữ số trong <strong>ngày sinh dương lịch thực tế</strong>, sau đó rút gọn theo đúng quy ước của website. Công cụ giữ các kết quả từ <strong>2 đến 11</strong> và các trường hợp <strong>22, 33, 44</strong>; vì vậy số 10 không tiếp tục rút thành số 1.</p>
 <div class="nsh-card">
-  <p style="margin:0"><strong>Bước 1.</strong> Lấy ngày sinh dương lịch (theo giấy tờ tùy thân).</p>
+  <p style="margin:0"><strong>Bước 1.</strong> Lấy ngày sinh dương lịch thực tế. Nếu ngày trên giấy tờ khác ngày sinh thực tế, hãy nhập riêng vào ô ngày giấy tờ của công cụ.</p>
   <p style="margin:.6em 0 0"><strong>Bước 2.</strong> Cộng từng chữ số riêng lẻ của ngày, tháng và năm.</p>
-  <p style="margin:.6em 0 0"><strong>Bước 3.</strong> Nếu tổng còn nhiều hơn một chữ số, cộng tiếp các chữ số đó lại cho đến khi còn một số.</p>
+  <p style="margin:.6em 0 0"><strong>Bước 3.</strong> Nếu tổng chưa thuộc nhóm 2–11, 22, 33 hoặc 44, tiếp tục cộng các chữ số của tổng rồi kiểm tra lại.</p>
 </div>
 
 <h2>Ví dụ cụ thể</h2>
@@ -90,19 +90,19 @@ HTML,
 <ul>
   <li>Cộng tất cả: 1 + 5 + 0 + 7 + 1 + 9 + 9 + 5 = <strong>37</strong></li>
   <li>Rút gọn tiếp: 3 + 7 = <strong>10</strong></li>
-  <li>Rút gọn tiếp: 1 + 0 = <strong>1</strong></li>
 </ul>
-<p>Vậy con số chủ đạo trong ví dụ này là <strong>1</strong>. Bạn cứ lặp lại bước rút gọn cho đến khi về một chữ số.</p>
+<p>Vậy con số chủ đạo theo quy ước của công cụ trên website là <strong>10</strong>. Không cộng tiếp 1 + 0 vì hệ thống giữ số 10 như một kết quả độc lập.</p>
 
-<h2>Lưu ý về con số đặc biệt 11, 22, 33</h2>
-<p>Có một ngoại lệ quan trọng: nếu trong quá trình rút gọn bạn gặp tổng là <strong>11, 22 hoặc 33</strong>, nhiều trường phái giữ nguyên không rút gọn nữa, vì đây là các "con số bậc thầy" (Master Number) mang năng lượng mạnh đặc biệt. Thường người ta ghi kèm số rút gọn, ví dụ <strong>22/4</strong> để phân biệt với số 4 thông thường.</p>
-<p>Cần lưu ý: các trường phái có quy ước hơi khác nhau về việc rút gọn (có nơi tính dải 1–9, có nơi 2–11, có nơi giữ số 10). Đây là lý do hai trang web đôi khi cho kết quả lệch nhau. Vì vậy điều quan trọng là tính nhất quán theo một hệ thống.</p>
+<h2>Vì sao công cụ giữ số 10, 11, 22, 33 và 44?</h2>
+<p>Website đang dùng dải con số chủ đạo từ <strong>2 đến 11</strong>, đồng thời giữ nguyên các tổng <strong>22, 33 và 44</strong>. Trong đó 11, 22, 33 và 44 thường được một số trường phái gọi là các con số bậc thầy; số 10 là một kết quả riêng trong quy ước 2–11 của website.</p>
+<p>Các trường phái có thể dùng quy tắc khác: có nơi rút hoàn toàn về 1–9, có nơi giữ 11 và 22, có nơi giữ thêm 10, 33 hoặc 44. Vì vậy hai công cụ có thể cho kết quả khác nhau dù cùng bắt đầu từ một ngày sinh. Khi đọc nội dung trên website này, hãy dùng nhất quán quy tắc 2–11 cùng 22, 33 và 44.</p>
 
 <h2>Những lỗi hay gặp khi tính tay</h2>
 <ul>
-  <li><strong>Dùng nhầm ngày âm lịch.</strong> Con số chủ đạo dùng ngày sinh dương lịch.</li>
+  <li><strong>Nhập ngày âm vào công thức dành cho ngày dương.</strong> Công cụ trên website tính riêng biểu đồ dương, tự chuyển đổi biểu đồ âm rồi kết hợp chúng trong biểu đồ giao thoa.</li>
   <li><strong>Cộng cả cụm số.</strong> Phải cộng từng chữ số riêng lẻ (1+9+9+5), không cộng nguyên năm (1995).</li>
-  <li><strong>Rút gọn nhầm số bậc thầy.</strong> Khi gặp 11, 22, 33 nên dừng lại và ghi rõ.</li>
+  <li><strong>Rút gọn số 10 thành 1.</strong> Theo quy ước của website, số 10 được giữ nguyên.</li>
+  <li><strong>Rút gọn nhầm các số được giữ nguyên.</strong> Khi gặp 11, 22, 33 hoặc 44, công cụ dừng rút gọn.</li>
   <li><strong>Sai một chữ số ở năm sinh</strong> khiến cả kết quả lệch — nên kiểm tra kỹ.</li>
 </ul>
 
@@ -111,19 +111,20 @@ HTML,
 HTML,
   'faq'         => [
     ['q'=>'Con số chủ đạo và số đường đời có giống nhau không?', 'a'=>'Có, đây là hai tên gọi của cùng một chỉ số (Life Path Number), tính từ ngày tháng năm sinh.'],
-    ['q'=>'Tại sao hai trang web cho kết quả con số chủ đạo khác nhau?', 'a'=>'Vì các trường phái có quy ước rút gọn khác nhau, đặc biệt với số 10 và các số bậc thầy 11, 22, 33. Điều quan trọng là tính nhất quán theo một hệ thống.'],
-    ['q'=>'Tôi nên dùng ngày sinh âm hay dương lịch?', 'a'=>'Con số chủ đạo theo trường phái Pythagoras dùng ngày sinh dương lịch ghi trên giấy tờ tùy thân.'],
+    ['q'=>'Ngày 15/07/1995 có con số chủ đạo là 1 hay 10?', 'a'=>'Theo quy ước của công cụ trên website, tổng 37 được rút thành 10 và dừng lại, nên kết quả là số chủ đạo 10. Một số hệ thống rút tiếp 10 thành 1 nên có thể cho kết quả khác.'],
+    ['q'=>'Tại sao hai trang web cho kết quả con số chủ đạo khác nhau?', 'a'=>'Vì các trường phái có quy ước rút gọn khác nhau. Website này giữ dải 2–11 cùng các trường hợp 22, 33 và 44; một số nơi lại rút hoàn toàn về 1–9.'],
+    ['q'=>'Tôi nên dùng ngày sinh âm hay dương lịch?', 'a'=>'Hãy nhập ngày sinh dương thực tế. Công cụ sẽ tự chuyển sang ngày âm tương ứng, lập hai biểu đồ riêng và kết hợp chúng trong biểu đồ giao thoa âm–dương.'],
   ],
-  'related'     => ['y-nghia-con-so-chu-dao', 'than-so-hoc-la-gi', 'cach-tinh-nam-ca-nhan'],
+  'related'     => ['y-nghia-con-so-chu-dao', 'than-so-hoc-dung-ngay-sinh-am-hay-duong', 'y-nghia-ngay-sinh-trong-than-so-hoc', 'than-so-hoc-la-gi'],
 ],
 
 /* ===================================================================== */
 'y-nghia-con-so-chu-dao' => [
-  'title'       => 'Ý Nghĩa Con Số Chủ Đạo Từ 1 Đến 9 (Và 11, 22, 33)',
-  'description' => 'Giải mã ý nghĩa con số chủ đạo từ 1 đến 9 cùng các số bậc thầy 11, 22, 33: tính cách, điểm mạnh, điểm yếu và nghề nghiệp phù hợp cho từng con số.',
+  'title'       => 'Ý Nghĩa Con Số Chủ Đạo 2–11, 22, 33 Và 44',
+  'description' => 'Giải mã ý nghĩa con số chủ đạo từ 2 đến 11 cùng các trường hợp đặc biệt 22/4, 33/6 và 44/8: điểm mạnh, thử thách và định hướng phát triển.',
   'keyword'     => 'ý nghĩa con số chủ đạo',
-  'updated'     => '2026-06-26',
-  'intro'       => 'Mỗi con số chủ đạo mang một tính cách và sứ mệnh riêng. Bảng tổng quan ý nghĩa từng con số từ 1 đến 9 và các số bậc thầy 11, 22, 33.',
+  'updated'     => '2026-07-26',
+  'intro'       => 'Mỗi con số chủ đạo mang một nhóm khuynh hướng riêng. Bảng tổng quan các số 2–11 và các trường hợp đặc biệt 22/4, 33/6, 44/8 theo đúng quy ước của công cụ.',
   'body'        => <<<HTML
 <p class="nsh-lead">Sau khi đã biết con số chủ đạo của mình, đây là phần thú vị nhất: mỗi con số kể một câu chuyện riêng về tính cách và con đường của bạn. Dưới đây là bản tổng quan ngắn gọn cho từng con số.</p>
 
@@ -154,13 +155,15 @@ HTML,
 <p>Mang năng lượng của số 4 ở cấp độ cao: khả năng biến những ý tưởng lớn thành hiện thực, tiềm năng tạo ra điều có quy mô.</p>
 <h3>Số 33 — Người thầy</h3>
 <p>Mang năng lượng của số 6 nâng cao: tình yêu thương vô điều kiện và sứ mệnh dẫn dắt, nâng đỡ người khác. Đây là con số rất hiếm.</p>
+<h3>Số 44 — Nhà kiến tạo bền vững</h3>
+<p>Mang nền tảng của số 8 ở cường độ cao: có tiềm năng tổ chức nguồn lực, xây hệ thống và biến tầm nhìn lớn thành giá trị thực tế lâu dài. Bài học quan trọng là dùng năng lực quản trị có đạo đức, biết hợp tác và không đánh đổi sức khỏe hay các mối quan hệ để chạy theo thành tựu.</p>
 
 <div class="nsh-card">
   <p style="margin:0">Mỗi con số đều có hai mặt: phiên bản tích cực khi bạn sống đúng năng lượng, và phiên bản tiêu cực khi đi chệch hướng. Bản luận giải chi tiết cho riêng bạn sẽ chỉ rõ cả hai, cùng cách phát huy điểm mạnh.</p>
 </div>
 
 <h2>Đọc chi tiết từng con số chủ đạo</h2>
-<p>Theo trường phái Nhân số học Pythagoras dùng trên trang này, con số chủ đạo chạy từ 2 đến 11 (cùng các trường hợp đặc biệt 22/4 và 33/6). Bấm vào con số của bạn để xem luận giải đầy đủ:</p>
+<p>Theo quy ước tính dùng trên trang này, con số chủ đạo chạy từ 2 đến 11 và giữ lại các trường hợp đặc biệt 22/4, 33/6, 44/8. Bấm vào con số của bạn để xem luận giải đầy đủ:</p>
 <ul>
   <li><a href="bai-viet.php?slug=so-chu-dao-2">Số chủ đạo 2</a> — người kết nối, nhạy cảm</li>
   <li><a href="bai-viet.php?slug=so-chu-dao-3">Số chủ đạo 3</a> — tư duy bén nhạy</li>
@@ -174,13 +177,14 @@ HTML,
   <li><a href="bai-viet.php?slug=so-chu-dao-11">Số chủ đạo 11</a> — vốn tâm linh đặc biệt</li>
   <li><a href="bai-viet.php?slug=so-chu-dao-22">Số chủ đạo 22/4</a> — nếu biết là Vua thì thành Vua</li>
   <li><a href="bai-viet.php?slug=so-chu-dao-33">Số chủ đạo 33/6</a> — bậc thầy của những bậc thầy, người chữa lành</li>
+  <li><a href="bai-viet.php?slug=so-chu-dao-44">Số chủ đạo 44/8</a> — nhà kiến tạo, tạo giá trị bền vững</li>
 </ul>
 HTML,
   'faq'         => [
     ['q'=>'Con số chủ đạo nào tốt nhất?', 'a'=>'Không có con số nào "tốt" hay "xấu" hơn. Mỗi con số mang một tổ hợp điểm mạnh và thử thách riêng. Giá trị nằm ở việc bạn hiểu và phát huy đúng năng lượng của số mình.'],
-    ['q'=>'Số bậc thầy 11, 22, 33 có đặc biệt hơn không?', 'a'=>'Chúng mang năng lượng mạnh và tiềm năng cao hơn, nhưng cũng đi kèm áp lực và thử thách lớn hơn. Nhiều người mang số này thực tế sống chủ yếu ở năng lượng của số rút gọn (2, 4, 6).'],
+    ['q'=>'Các số 11, 22, 33, 44 có đặc biệt hơn không?', 'a'=>'Theo quy ước của website, đây là các kết quả được giữ lại để đọc thêm sắc thái riêng. Chúng vẫn có năng lượng nền của số rút gọn tương ứng là 2, 4, 6 và 8; không có nghĩa người mang các số này tốt hơn người khác.'],
   ],
-  'related'     => ['cach-tinh-con-so-chu-dao', 'bieu-do-ngay-sinh-la-gi', 'than-so-hoc-la-gi'],
+  'related'     => ['cach-tinh-con-so-chu-dao', 'nghe-nghiep-theo-than-so-hoc', 'than-so-hoc-tinh-yeu', 'than-so-hoc-la-gi'],
 ],
 
 /* ===================================================================== */
@@ -224,7 +228,7 @@ HTML,
     ['q'=>'Biểu đồ ngày sinh khác con số chủ đạo thế nào?', 'a'=>'Con số chủ đạo là một con số tóm tắt con đường cuộc đời. Biểu đồ ngày sinh là bức tranh chi tiết hơn, cho thấy bạn có nhiều hay thiếu từng con số, từ đó lộ ra điểm mạnh và điểm cần rèn luyện.'],
     ['q'=>'Ô trống trong biểu đồ có phải điều xấu không?', 'a'=>'Không. Ô trống chỉ cho thấy một khía cạnh bạn chưa phát triển sẵn — một bài học để hoàn thiện, không phải khuyết điểm cố định.'],
   ],
-  'related'     => ['than-so-hoc-la-gi', 'y-nghia-con-so-chu-dao', 'cach-tinh-con-so-chu-dao'],
+  'related'     => ['bieu-do-giao-thoa-am-duong', 'than-so-hoc-la-gi', 'y-nghia-ngay-sinh-trong-than-so-hoc', 'y-nghia-con-so-chu-dao'],
 ],
 
 /* ===================================================================== */
@@ -296,13 +300,13 @@ HTML,
 require_once __DIR__ . '/Content.php';
 
 $NSH_NUMBER_PAGES = [];
-$nshCscdNums = ['2','3','4','5','6','7','8','9','10','11','22','33'];
+$nshCscdNums = ['2','3','4','5','6','7','8','9','10','11','22','33','44'];
 
 foreach ($nshCscdNums as $i => $n) {
     $c = function_exists('nshCscd') ? nshCscd($n) : null;
     if (!$c || empty($c['html'])) continue;
 
-    $label = ($n === '22') ? '22/4' : (($n === '33') ? '33/6' : $n);
+    $label = ($n === '22') ? '22/4' : (($n === '33') ? '33/6' : (($n === '44') ? '44/8' : $n));
     $slug  = 'so-chu-dao-' . $n;
     $authored = trim($c['title'] ?? '');
 
@@ -391,22 +395,24 @@ foreach ($pyOrder as $idx => $n) {
 /* --- Số linh hồn (một trang tổng hợp) --- */
 if (!empty($nshData['soul'])) {
     $sec = '';
-    foreach (['1','2','3','4','5','6','7','8','9','10','11'] as $k) {
+    foreach (['1','2','3','4','5','6','7','8','9','10','11','22'] as $k) {
         $e = $nshData['soul'][$k] ?? null;
         if (!$e || empty($e['html'])) continue;
-        $sec .= '<h2>Số linh hồn ' . $k . '</h2>' . $e['html'];
+        $label = $k === '22' ? '22/4' : $k;
+        $sec .= '<h2>Số linh hồn ' . $label . '</h2>' . $e['html'];
     }
     $NSH_MORE_PAGES['so-linh-hon'] = [
-        'title'       => 'Số Linh Hồn Là Gì? Ý Nghĩa Chỉ Số Linh Hồn 1–11',
-        'description' => 'Số linh hồn là gì, tính từ đâu và ý nghĩa từng con số linh hồn từ 1 đến 11 — mong muốn sâu thẳm và động lực nội tâm của bạn.',
+        'title'       => 'Số Linh Hồn Là Gì? Ý Nghĩa Các Số 1–11 Và 22/4',
+        'description' => 'Số linh hồn là gì, cách tính và ý nghĩa các số linh hồn từ 1 đến 11 cùng trường hợp 22/4 — mong muốn sâu thẳm và động lực nội tâm.',
         'keyword'     => 'số linh hồn là gì',
-        'updated'     => '2026-06-27',
-        'intro'       => 'Ý nghĩa chỉ số linh hồn 1–11 — mong muốn sâu thẳm bên trong bạn.',
+        'updated'     => '2026-07-26',
+        'intro'       => 'Ý nghĩa chỉ số linh hồn 1–11 và trường hợp 22/4 — mong muốn sâu thẳm bên trong bạn.',
         'body'        => '<p class="nsh-lead">Số linh hồn (tính từ các nguyên âm trong họ tên) hé lộ mong muốn sâu thẳm bên trong bạn — điều khiến bạn thực sự khao khát và hạnh phúc.</p>'
                        . '<p>Trong khi con số chủ đạo nói về con đường cuộc đời, số linh hồn nói về động lực nội tâm. Dưới đây là ý nghĩa của từng số linh hồn.</p>' . $sec,
         'faq'         => [
             ['q'=>'Số linh hồn tính thế nào?', 'a'=>'Số linh hồn được tính bằng cách cộng giá trị các nguyên âm trong họ tên rồi rút gọn. Công cụ tra cứu sẽ tính tự động cho bạn.'],
             ['q'=>'Số linh hồn khác con số chủ đạo ra sao?', 'a'=>'Con số chủ đạo (từ ngày sinh) nói về con đường cuộc đời; số linh hồn (từ nguyên âm trong tên) nói về mong muốn và động lực sâu bên trong.'],
+            ['q'=>'Số linh hồn có thể là 22/4 không?', 'a'=>'Có. Công cụ giữ kết quả 22 để đọc sắc thái kiến tạo của 22/4, đồng thời vẫn xem số 4 là năng lượng nền về tính thực tế, kỷ luật và xây dựng.'],
         ],
         'related'     => ['so-bieu-dat', 'than-so-hoc-la-gi', 'y-nghia-con-so-chu-dao'],
     ];
@@ -501,19 +507,22 @@ if (!empty($nshData['pinnacle'])) {
     }
     $NSH_MORE_PAGES['dinh-cao-than-so-hoc'] = [
         'title'       => 'Đỉnh Cao Trong Thần Số Học: Ý Nghĩa Các Chặng Đỉnh Cao',
-        'description' => 'Đỉnh cao (pinnacle) trong thần số học là gì và ý nghĩa từng con số đỉnh cao — chủ đề và bài học của mỗi giai đoạn lớn trong cuộc đời.',
+        'description' => 'Đỉnh cao trong thần số học là gì và ý nghĩa các số từ 1 đến 11 — chủ đề và bài học của mỗi giai đoạn lớn trong cuộc đời.',
         'keyword'     => 'đỉnh cao thần số học',
-        'updated'     => '2026-06-27',
-        'intro'       => 'Ý nghĩa các con số đỉnh cao — chủ đề từng giai đoạn lớn của cuộc đời.',
+        'updated'     => '2026-07-26',
+        'intro'       => 'Ý nghĩa các con số đỉnh cao từ 1 đến 11 — chủ đề từng giai đoạn lớn của cuộc đời.',
         'body'        => '<p class="nsh-lead">Đỉnh cao (pinnacle) là các chặng năng lượng lớn của cuộc đời — mỗi chặng mang một chủ đề và bài học riêng, ảnh hưởng tới những gì bạn trải qua trong giai đoạn đó.</p>'
                        . '<p>Đỉnh cao được tính từ ngày sinh và chia cuộc đời thành các giai đoạn. Dưới đây là ý nghĩa của từng con số đỉnh cao.</p>' . $sec,
         'faq'         => [
             ['q'=>'Đỉnh cao trong thần số học là gì?', 'a'=>'Là các giai đoạn năng lượng lớn của cuộc đời, mỗi giai đoạn mang một con số với chủ đề và bài học riêng, tính từ ngày tháng năm sinh.'],
             ['q'=>'Làm sao biết đỉnh cao của tôi?', 'a'=>'Công cụ tra cứu sẽ vẽ biểu đồ đỉnh cao theo ngày sinh và cho biết bạn đang ở chặng nào cùng phần luận giải.'],
+            ['q'=>'Đỉnh cao có thể là 22 hoặc 33 không?', 'a'=>'Không. Theo công thức dùng trên website, kết quả 22 tiếp tục rút về 4 và 33 tiếp tục rút về 6. Các đỉnh cao được hiển thị trong dải từ 1 đến 11.'],
         ],
         'related'     => ['bieu-do-ngay-sinh-la-gi', 'than-so-hoc-la-gi', 'mui-ten-bieu-do-ngay-sinh'],
     ];
 }
 
+$NSH_GUIDE_PAGES = require __DIR__ . '/seo_guides.php';
+$NSH_INTERSECTION_PAGES = require __DIR__ . '/seo_intersection_cluster.php';
 $NSH_SEASONAL_PAGES = require __DIR__ . '/seo_2026.php';
-return array_merge($NSH_STATIC, $NSH_NUMBER_PAGES, $NSH_MORE_PAGES, $NSH_SEASONAL_PAGES);
+return array_merge($NSH_STATIC, $NSH_NUMBER_PAGES, $NSH_MORE_PAGES, $NSH_GUIDE_PAGES, $NSH_INTERSECTION_PAGES, $NSH_SEASONAL_PAGES);

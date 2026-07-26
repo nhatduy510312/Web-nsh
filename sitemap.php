@@ -1,5 +1,5 @@
 <?php
-/** Sitemap động: /sitemap.php  (khai báo URL này trong Google Search Console & robots.txt) */
+/** Sitemap động, được public tại URL chuẩn /sitemap.xml. */
 require __DIR__ . '/inc/seo_layout.php';
 $articles = require __DIR__ . '/helpers/articles.php';
 
@@ -7,22 +7,47 @@ header('Content-Type: application/xml; charset=utf-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
-function nsh_url($loc, $lastmod = null, $priority = '0.6', $freq = 'monthly') {
+function nsh_url($loc, $lastmod = null) {
     echo "  <url>\n";
     echo '    <loc>' . htmlspecialchars($loc, ENT_QUOTES, 'UTF-8') . "</loc>\n";
     if ($lastmod) echo '    <lastmod>' . $lastmod . "</lastmod>\n";
-    echo '    <changefreq>' . $freq . "</changefreq>\n";
-    echo '    <priority>' . $priority . "</priority>\n";
     echo "  </url>\n";
 }
 
-nsh_url(NSH_BASE_URL,  date('Y-m-d'), '1.0', 'weekly');   // trang chủ / công cụ
-nsh_url(NSH_TOOL_URL,  date('Y-m-d'), '0.9', 'weekly');
-nsh_url(NSH_BLOG_URL,  date('Y-m-d'), '0.7', 'weekly');
-nsh_url(NSH_BASE_URL . '/hop.php', date('Y-m-d'), '0.8', 'monthly');
+function nsh_file_lastmod($path) {
+    $mtime = is_file($path) ? filemtime($path) : false;
+    return $mtime ? date('Y-m-d', $mtime) : null;
+}
+
+function nsh_latest_date($dates) {
+    $valid = array_values(array_filter($dates, function ($date) {
+        return is_string($date) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $date);
+    }));
+    if (!$valid) return null;
+    rsort($valid, SORT_STRING);
+    return $valid[0];
+}
+
+$articleDates = array_map(function ($article) {
+    return $article['updated'] ?? null;
+}, $articles);
+
+$blogLastmod = nsh_latest_date(array_merge($articleDates, [
+    nsh_file_lastmod(__DIR__ . '/kien-thuc.php'),
+    nsh_file_lastmod(__DIR__ . '/helpers/articles.php'),
+    nsh_file_lastmod(__DIR__ . '/helpers/seo_guides.php'),
+    nsh_file_lastmod(__DIR__ . '/helpers/seo_2026.php'),
+]));
+
+// Chỉ khai báo URL chính tắc. Trang chủ cũng chính là công cụ tra cứu.
+nsh_url(NSH_BASE_URL . '/', nsh_file_lastmod(__DIR__ . '/index.php'));
+nsh_url(NSH_BLOG_URL, $blogLastmod);
+nsh_url(NSH_BASE_URL . '/hop.php', nsh_file_lastmod(__DIR__ . '/hop.php'));
+nsh_url(NSH_BASE_URL . '/gioi-thieu.php', nsh_file_lastmod(__DIR__ . '/gioi-thieu.php'));
+nsh_url(NSH_BASE_URL . '/chinh-sach-rieng-tu.php', nsh_file_lastmod(__DIR__ . '/chinh-sach-rieng-tu.php'));
 
 foreach ($articles as $slug => $a) {
-    nsh_url(nsh_article_url($slug), $a['updated'] ?? date('Y-m-d'), '0.8', 'monthly');
+    nsh_url(nsh_article_url($slug), nsh_latest_date([$a['updated'] ?? null]));
 }
 
 echo '</urlset>';

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nsh.ghecoffeedl.io.vn/sitemap.php
+Sitemap: https://nsh.ghecoffeedl.io.vn/sitemap.xml

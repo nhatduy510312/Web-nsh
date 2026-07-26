@@ -23,7 +23,11 @@ document.addEventListener('click', function(event) {
     window.nshTrack('share_channel_clicked', {channel: 'zalo', report_type: 'numerology'});
     return;
   }
-  window.nshTrack('zalo_consult_click', {link_text: (link.textContent || '').trim().slice(0, 80)});
+  window.nshTrack('zalo_consult_click', {
+    link_text: (link.textContent || '').trim().slice(0, 80),
+    cta_placement: link.getAttribute('data-zalo-placement') || 'text-link',
+    page_path: window.location.pathname
+  });
 });
 document.addEventListener('click', function(event) {
   var link = event.target.closest && event.target.closest('.nsh-sh a');

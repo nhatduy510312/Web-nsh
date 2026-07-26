@@ -28,15 +28,17 @@ nsh_render_head([
 <?php
 // Phân nhóm bài theo slug để danh mục gọn gàng
 function nsh_group_of($slug) {
+    if ($slug === 'bieu-do-giao-thoa-am-duong' || strpos($slug, 'bieu-do-giao-thoa-') === 0) return 'Phương pháp giao thoa âm–dương';
     if ($slug === 'nam-ca-nhan-nam-2026') return 'Năm cá nhân 2026';
     if (strpos($slug, 'nam-ca-nhan-') === 0 && strpos($slug, '-nam-2026') !== false) return 'Năm cá nhân 2026';
     if (strpos($slug, 'so-chu-dao-') === 0)     return 'Con số chủ đạo';
     if (strpos($slug, 'nam-ca-nhan-so-') === 0) return 'Năm cá nhân';
     if (in_array($slug, ['bieu-do-ngay-sinh-la-gi','mui-ten-bieu-do-ngay-sinh','mui-ten-trong-bieu-do-ngay-sinh','dinh-cao-than-so-hoc'])) return 'Biểu đồ ngày sinh';
     if (in_array($slug, ['so-linh-hon','so-bieu-dat'])) return 'Tên & các chỉ số khác';
+    if (in_array($slug, ['than-so-hoc-tinh-yeu','nghe-nghiep-theo-than-so-hoc','y-nghia-ngay-sinh-trong-than-so-hoc','than-so-hoc-dung-ngay-sinh-am-hay-duong'])) return 'Ứng dụng & giải đáp';
     return 'Tổng quan & hướng dẫn';
 }
-$nshGroupsOrder = ['Tổng quan & hướng dẫn', 'Con số chủ đạo', 'Biểu đồ ngày sinh', 'Năm cá nhân 2026', 'Năm cá nhân', 'Tên & các chỉ số khác'];
+$nshGroupsOrder = ['Phương pháp giao thoa âm–dương', 'Tổng quan & hướng dẫn', 'Ứng dụng & giải đáp', 'Con số chủ đạo', 'Biểu đồ ngày sinh', 'Năm cá nhân 2026', 'Năm cá nhân', 'Tên & các chỉ số khác'];
 $nshByGroup = [];
 foreach ($articles as $slug => $a) { $nshByGroup[nsh_group_of($slug)][$slug] = $a; }
 ?>

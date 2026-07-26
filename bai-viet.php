@@ -22,7 +22,7 @@ if ($slug === '' || !isset($articles[$slug])) {
 }
 
 $a   = $articles[$slug];
-$url = NSH_BASE_URL . '/bai-viet.php?slug=' . $slug;
+$url = nsh_article_url($slug);
 
 /* ----- Xây các khối JSON-LD ----- */
 $jsonld = [];
@@ -111,7 +111,7 @@ nsh_render_head([
     <h2>Bài viết liên quan</h2>
     <div class="nsh-related-list">
       <?php foreach ($related as $rs): ?>
-        <a href="<?= nsh_esc(NSH_BASE_URL . '/bai-viet.php?slug=' . $rs) ?>"><?= nsh_esc($articles[$rs]['title']) ?></a>
+        <a href="<?= nsh_esc(nsh_article_url($rs)) ?>"><?= nsh_esc($articles[$rs]['title']) ?></a>
       <?php endforeach; ?>
     </div>
   </section>

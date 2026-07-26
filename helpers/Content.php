@@ -14,6 +14,23 @@ function nshContent(){
         $json = @file_get_contents(__DIR__ . '/nsh_content.json');
         $data = $json ? json_decode($json, true) : [];
         if(!is_array($data)) $data = [];
+
+        // Bổ sung kết quả linh hồn hợp lệ mà dữ liệu gốc chưa có luận giải.
+        // Mục này được dùng chung cho trang kết quả và kho bài viết.
+        if(!isset($data['soul']) || !is_array($data['soul'])) $data['soul'] = [];
+        if(empty($data['soul']['22'])){
+            $data['soul']['22'] = [
+                'title' => 'CON SỐ LINH HỒN 22/4 — KHÁT VỌNG KIẾN TẠO CÓ ÍCH',
+                'html'  => '<p>Số linh hồn 22/4 gợi ý một mong muốn nội tâm mạnh mẽ: biến ý tưởng lớn thành điều cụ thể, bền vững và có ích cho nhiều người.</p>'
+                         . '<ul>'
+                         . '<li>Bạn có thể tìm thấy sự thỏa mãn khi xây hệ thống, tổ chức nguồn lực hoặc theo đuổi một mục tiêu dài hạn.</li>'
+                         . '<li>Thế mạnh nằm ở khả năng nhìn bức tranh lớn nhưng vẫn cần những bước thực tế của năng lượng số 4.</li>'
+                         . '<li>Điểm cần cân bằng là áp lực phải làm điều thật lớn, xu hướng kiểm soát hoặc tự gánh quá nhiều trách nhiệm.</li>'
+                         . '</ul>'
+                         . '<p>Hãy chia tầm nhìn thành từng chặng, hợp tác với người phù hợp và đánh giá giá trị bằng tác động thực tế, không chỉ bằng quy mô.</p>',
+            ];
+        }
+
     }
     return $data;
 }

@@ -10,10 +10,16 @@
 <title>Nhân Số Học: Tra Cứu Con Số Chủ Đạo Miễn Phí</title>
 <meta name="description" content="Tra cứu Nhân Số Học miễn phí theo ngày sinh và họ tên: con số chủ đạo, biểu đồ ngày sinh, năm cá nhân, độ hợp đôi và gợi ý đặt tên.">
 <link rel="canonical" href="https://nsh.ghecoffeedl.io.vn/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","@id":"https://nsh.ghecoffeedl.io.vn/#website","name":"Nhân Số Học","url":"https://nsh.ghecoffeedl.io.vn/","inLanguage":"vi"},
+  {"@type":"Organization","@id":"https://nsh.ghecoffeedl.io.vn/#organization","name":"Nhân Số Học","url":"https://nsh.ghecoffeedl.io.vn/","contactPoint":{"@type":"ContactPoint","telephone":"+84-705-926-614","contactType":"customer support","availableLanguage":"Vietnamese"}}
+]}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -110,6 +116,11 @@ h1{
 }
 .tab-panel{ display:none; margin-top:8px; }
 .tab-panel.active{ display:block; }
+.trust-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 14px;margin:16px 0 2px;
+    padding:10px 12px;border:1px solid #e5e1f2;border-radius:13px;background:#faf9fe;
+    color:#625d80;font-size:11.5px;line-height:1.45}
+.trust-strip span::before{content:"✓";margin-right:5px;color:#39775a;font-weight:800}
+.trust-strip a{color:var(--indigo);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
 .field{ margin-top:20px; }
 .field > label{
@@ -205,6 +216,7 @@ h1{
     backdrop-filter:blur(4px);
 }
 .cafe-popup[hidden]{ display:none; }
+body.popup-open{ overflow:hidden; }
 .cafe-popup__dialog{
     position:relative;
     width:min(420px,100%);
@@ -230,6 +242,7 @@ h1{
     cursor:pointer;
     font-size:25px;
     line-height:1;
+    touch-action:manipulation;
 }
 .cafe-popup__image{ display:block; width:100%; height:auto; }
 .cafe-popup__action{
@@ -244,8 +257,16 @@ h1{
     text-decoration:none;
     font-weight:600;
     box-shadow:0 5px 16px rgba(0,0,0,.3);
+    touch-action:manipulation;
 }
+.cafe-popup__close:focus-visible,
+.cafe-popup__action:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
 @keyframes cafe-popup-in{ from{ opacity:0; transform:translateY(12px) scale(.97); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    .cafe-popup__dialog{ animation:none; }
+    .btn{ transition:none; }
+}
 
 @media (max-width:540px){
     .card{ padding:34px 24px 30px; border-radius:20px; }
@@ -259,7 +280,12 @@ h1{
 <div class="cafe-popup" id="cafe-popup" role="dialog" aria-modal="true" aria-label="Quảng cáo Ghé cafe hương nội Đà Lạt" hidden>
     <div class="cafe-popup__dialog">
         <button class="cafe-popup__close" type="button" aria-label="Đóng popup" data-close-popup>&times;</button>
-        <img class="cafe-popup__image" src="img/ghe-cafe-popup.jpg" alt="Ghé cafe hương nội Đà Lạt">
+        <img class="cafe-popup__image"
+             src="img/ghe-cafe-popup-840.webp"
+             srcset="img/ghe-cafe-popup-420.webp 420w, img/ghe-cafe-popup-840.webp 840w"
+             sizes="(max-width:460px) calc(100vw - 40px), 420px"
+             width="840" height="1260" decoding="async" fetchpriority="low"
+             alt="Ghé cafe hương nội Đà Lạt">
         <a class="cafe-popup__action" href="https://maps.app.goo.gl/c7n5D3a8AnuxaC2G7" target="_blank" rel="noopener">Xem chỉ đường</a>
     </div>
 </div>
@@ -283,6 +309,11 @@ h1{
         <button type="button" class="tab-btn" data-tab="panel-hop">Tra độ hợp đôi</button>
         <button type="button" class="tab-btn" data-tab="panel-ten">Gợi ý đặt tên</button>
     </div>
+    <div class="trust-strip" aria-label="Thông tin tin cậy">
+        <span>Không cần tạo tài khoản</span>
+        <span>Không ghi dữ liệu tra cứu vào CSDL</span>
+        <a href="/chinh-sach-rieng-tu.php">Xem chính sách riêng tư</a>
+    </div>
 
     <!-- Tab 1: Tra cứu thần số học đầy đủ -->
     <div class="tab-panel active" id="panel-calc">
@@ -290,19 +321,19 @@ h1{
 
             <div class="field">
                 <label>Họ tên</label>
-                <input type="text" name="full_name" placeholder="vd: Nguyễn Văn A" required>
+                <input type="text" name="full_name" placeholder="vd: Nguyễn Văn A" autocomplete="name" maxlength="100" enterkeyhint="next" required>
             </div>
 
             <div class="field">
                 <label>Tên thường gọi
                     <span class="label-note">— để trống nếu dùng tên trong họ tên</span>
                 </label>
-                <input type="text" name="nickname" placeholder="vd: tên ở nhà, biệt danh hay dùng">
+                <input type="text" name="nickname" placeholder="vd: tên ở nhà, biệt danh hay dùng" maxlength="100" enterkeyhint="next">
             </div>
 
             <div class="field">
                 <label>Ngày sinh dương lịch</label>
-                <input type="text" name="solar_birth" placeholder="dd/mm/yyyy"
+                <input type="text" name="solar_birth" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="bday" maxlength="10" enterkeyhint="next"
                     pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
             </div>
 
@@ -310,7 +341,7 @@ h1{
                 <label>Ngày sinh trên giấy tờ
                     <span class="label-note">— để trống nếu trùng ngày dương lịch</span>
                 </label>
-                <input type="text" name="document_birth" placeholder="dd/mm/yyyy"
+                <input type="text" name="document_birth" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" enterkeyhint="next"
                     pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991">
             </div>
 
@@ -340,22 +371,22 @@ h1{
                     <h3>Người thứ nhất</h3>
                     <div class="field">
                         <label>Họ tên <span class="label-note">— không bắt buộc</span></label>
-                        <input type="text" name="name_a" placeholder="Ví dụ: Lan">
+                        <input type="text" name="name_a" placeholder="Ví dụ: Lan" maxlength="100" enterkeyhint="next">
                     </div>
                     <div class="field">
                         <label>Ngày sinh (dương lịch)</label>
-                        <input type="text" name="dob_a" placeholder="dd/mm/yyyy" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+                        <input type="text" name="dob_a" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" enterkeyhint="next" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
                     </div>
                 </div>
                 <div class="pcol">
                     <h3>Người thứ hai</h3>
                     <div class="field">
                         <label>Họ tên <span class="label-note">— không bắt buộc</span></label>
-                        <input type="text" name="name_b" placeholder="Ví dụ: Minh">
+                        <input type="text" name="name_b" placeholder="Ví dụ: Minh" maxlength="100" enterkeyhint="next">
                     </div>
                     <div class="field">
                         <label>Ngày sinh (dương lịch)</label>
-                        <input type="text" name="dob_b" placeholder="dd/mm/yyyy" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+                        <input type="text" name="dob_b" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" enterkeyhint="go" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
                     </div>
                 </div>
             </div>
@@ -372,7 +403,7 @@ h1{
 
             <div class="field">
                 <label>Ngày sinh dương lịch</label>
-                <input type="text" name="solar_birth" placeholder="dd/mm/yyyy"
+                <input type="text" name="solar_birth" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="bday" maxlength="10" enterkeyhint="go"
                     pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
             </div>
 
@@ -399,14 +430,20 @@ h1{
     <a href="bai-viet.php?slug=cach-tinh-con-so-chu-dao" style="color:var(--violet);text-decoration:none">Cách tính con số chủ đạo</a> &middot;
     <a href="bai-viet.php?slug=y-nghia-con-so-chu-dao" style="color:var(--violet);text-decoration:none">Ý nghĩa các con số</a> &middot;
     <a href="bai-viet.php?slug=bieu-do-ngay-sinh-la-gi" style="color:var(--violet);text-decoration:none">Biểu đồ ngày sinh</a> &middot;
+    <a href="/bai-viet/bieu-do-giao-thoa-am-duong" style="color:var(--violet);text-decoration:none">Biểu đồ giao thoa âm–dương</a> &middot;
     <a href="bai-viet.php?slug=cach-tinh-nam-ca-nhan" style="color:var(--violet);text-decoration:none">Năm cá nhân</a>
   </p>
-  <p style="margin:0">Liên hệ tư vấn &mdash; Zalo: <a href="https://zalo.me/0705926614" style="color:var(--gold);text-decoration:none">0705 926 614</a></p>
+  <p style="margin:0 0 8px">Liên hệ tư vấn &mdash; Zalo: <a data-zalo-placement="home-footer" href="https://zalo.me/0705926614" style="color:var(--gold);text-decoration:none">0705 926 614</a></p>
+  <p style="margin:0"><a href="/gioi-thieu.php" style="color:var(--violet);text-decoration:none">Giới thiệu &amp; phương pháp</a> &middot; <a href="/chinh-sach-rieng-tu.php" style="color:var(--violet);text-decoration:none">Chính sách riêng tư</a></p>
 </footer>
+
+<?php require_once __DIR__ . '/inc/support.php'; nsh_zalo_float(); ?>
 
 <script>
 const cafePopup = document.getElementById('cafe-popup');
-const closeCafePopup = function(){ cafePopup.hidden = true; };
+const cafePopupClose = cafePopup.querySelector('[data-close-popup]');
+const cafePopupAction = cafePopup.querySelector('.cafe-popup__action');
+let cafePopupPreviousFocus = null;
 let showCafePopup = true;
 
 try {
@@ -416,16 +453,39 @@ try {
     // Nếu trình duyệt chặn sessionStorage, popup vẫn hiển thị bình thường.
 }
 
-cafePopup.hidden = !showCafePopup;
+function closeCafePopup(){
+    if (cafePopup.hidden) return;
+    cafePopup.hidden = true;
+    document.body.classList.remove('popup-open');
+    if (cafePopupPreviousFocus && typeof cafePopupPreviousFocus.focus === 'function') {
+        cafePopupPreviousFocus.focus({preventScroll:true});
+    }
+}
+
+cafePopupClose.addEventListener('click', closeCafePopup);
+cafePopup.addEventListener('click', function(event){
+    if (event.target === cafePopup) closeCafePopup();
+});
+document.addEventListener('keydown', function(event){
+    if (cafePopup.hidden) return;
+    if (event.key === 'Escape') {
+        closeCafePopup();
+    } else if (event.key === 'Tab') {
+        if (event.shiftKey && document.activeElement === cafePopupClose) {
+            event.preventDefault();
+            cafePopupAction.focus();
+        } else if (!event.shiftKey && document.activeElement === cafePopupAction) {
+            event.preventDefault();
+            cafePopupClose.focus();
+        }
+    }
+});
 
 if (showCafePopup) {
-    cafePopup.querySelector('[data-close-popup]').addEventListener('click', closeCafePopup);
-    cafePopup.addEventListener('click', function(event){
-        if (event.target === cafePopup) closeCafePopup();
-    });
-    document.addEventListener('keydown', function(event){
-        if (event.key === 'Escape') closeCafePopup();
-    });
+    cafePopupPreviousFocus = document.activeElement;
+    cafePopup.hidden = false;
+    document.body.classList.add('popup-open');
+    cafePopupClose.focus({preventScroll:true});
 }
 
 document.querySelectorAll('.tab-btn').forEach(function(btn){

@@ -6,10 +6,10 @@
 | 4 đỉnh cao, mỗi đỉnh ứng với một giai đoạn trong cuộc đời.
 |
 | Cách tính:
-|   Đỉnh 1 = Tháng + Ngày  (rút gọn, riêng 10/11 rút gọn tiếp về 1 chữ số)
-|   Đỉnh 2 = Ngày   + Năm  (rút gọn, riêng 10/11 rút gọn tiếp về 1 chữ số)
-|   Đỉnh 3 = Đỉnh 1 + Đỉnh 2 (rút gọn, GIỮ NGUYÊN 10, 11, 22, 33)
-|   Đỉnh 4 = Tháng  + Năm  (rút gọn, GIỮ NGUYÊN 10, 11, 22, 33)
+|   Đỉnh 1 = Tháng + Ngày  (rút gọn về 1 chữ số)
+|   Đỉnh 2 = Ngày   + Năm  (rút gọn về 1 chữ số)
+|   Đỉnh 3 = Đỉnh 1 + Đỉnh 2 (rút gọn, GIỮ NGUYÊN 10 và 11)
+|   Đỉnh 4 = Tháng  + Năm  (rút gọn, GIỮ NGUYÊN 10 và 11)
 |
 | Tuổi chuyển giao (hiển thị trên pyramid):
 |   Mốc 1 = 36 − số chủ đạo (đơn)
@@ -34,10 +34,11 @@ function reducePinnacle($n){
     }
 }
 
-// Rút gọn dành riêng cho Đỉnh 3, Đỉnh 4: giữ nguyên 10, 11, 22, 33 (không rút gọn tiếp)
+// Rút gọn dành riêng cho Đỉnh 3, Đỉnh 4: chỉ giữ nguyên 10 và 11.
+// Kết quả 22 và 33 tiếp tục rút lần lượt về 4 và 6.
 function reducePinnacleTopTier($n){
     while(true){
-        if(in_array($n, [10, 11, 22, 33])){
+        if(in_array($n, [10, 11])){
             return $n;
         }
         if($n >= 1 && $n <= 9){
@@ -69,19 +70,19 @@ function calculatePinnacles($date, $life_path){
     $p1 = reducePinnacle($rm + $rd);
     $p2 = reducePinnacle($rd + $ry);
 
-    // Tầng 2: nếu Đỉnh 1 / Đỉnh 2 ra 10 hoặc 11 thì rút gọn tiếp về 1 chữ số
+    // Tầng 2: luôn rút về một chữ số; 22 -> 4 và 33 -> 6.
     $reduceTier2 = function($n){
-        if($n === 10 || $n === 11){
+        while($n > 9){
             $s = 0;
             foreach(str_split((string)$n) as $d){ $s += (int)$d; }
-            return $s;   // 10 -> 1, 11 -> 2
+            $n = $s;
         }
         return $n;
     };
     $p1 = $reduceTier2($p1);
     $p2 = $reduceTier2($p2);
 
-    // Tầng 3, 4: giữ nguyên 10 và 11 (không rút gọn tiếp), chỉ rút gọn các số > 22... về đúng dạng chuẩn
+    // Tầng 3, 4: chỉ giữ nguyên 10 và 11; không có đỉnh cao 22 hoặc 33.
     $p3 = reducePinnacleTopTier($p1 + $p2);
     $p4 = reducePinnacleTopTier($rm + $ry);
 

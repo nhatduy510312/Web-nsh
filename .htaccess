@@ -1,6 +1,10 @@
 # URL đẹp (tùy chọn): /bai-viet/than-so-hoc-la-gi  ->  /bai-viet.php?slug=than-so-hoc-la-gi
 # Cần bật mod_rewrite trong Apache/XAMPP.
 RewriteEngine On
+# Hợp nhất /index.php về URL chính tắc của trang chủ.
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]) [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
 # Chuyển URL query cũ sang URL đẹp; điều kiện THE_REQUEST giúp tránh vòng lặp
 # khi Apache nội bộ rewrite URL đẹp về bai-viet.php?slug=... .
 RewriteCond %{THE_REQUEST} \s/+bai-viet\.php\?slug=([a-z0-9-]+) [NC]
@@ -12,6 +16,24 @@ RewriteRule ^sitemap\.xml$ sitemap.php [L]
 Options -Indexes
 AddType 'text/plain; charset=UTF-8' .txt
 
+# Nén nội dung văn bản để giảm dung lượng truyền tải.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Cache ngắn cho CSS/JS và 7 ngày cho ảnh; tên file hiện chưa gắn mã phiên bản.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType text/javascript "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+    ExpiresByType image/jpeg "access plus 7 days"
+    ExpiresByType image/png "access plus 7 days"
+    ExpiresByType image/webp "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+    ExpiresByType image/x-icon "access plus 7 days"
+</IfModule>
+
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "DENY"
@@ -19,4 +41,10 @@ AddType 'text/plain; charset=UTF-8' .txt
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
     # Chỉ bật HSTS khi website luôn chạy HTTPS.
     Header always set Strict-Transport-Security "max-age=31536000"
+    <FilesMatch "\.(?:jpe?g|png|webp|svg|ico)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+    <FilesMatch "\.(?:css|js)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
 </IfModule>
