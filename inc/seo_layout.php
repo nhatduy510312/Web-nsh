@@ -10,6 +10,7 @@ if (!defined('NSH_BLOG_URL'))  define('NSH_BLOG_URL', NSH_BASE_URL . '/kien-thuc
 if (!defined('NSH_SITE_NAME')) define('NSH_SITE_NAME', 'Nhân Số Học');
 if (!defined('NSH_LOGO_URL'))  define('NSH_LOGO_URL', NSH_BASE_URL . '/img/bang-chu-cai-than-so-hoc.jpeg');
 if (!defined('NSH_ZALO'))      define('NSH_ZALO', '0705 926 614');
+if (!defined('NSH_YOUTUBE_URL')) define('NSH_YOUTUBE_URL', 'https://www.youtube.com/@mysharedalat');
 
 function nsh_esc($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 
@@ -151,6 +152,25 @@ li{margin:.3em 0}
 .nsh-card{background:var(--card);
   border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin:1.4em 0;
   box-shadow:var(--shadow)}
+.nsh-creator-card{
+  margin:1.8em 0 2.2em; padding:24px; border:1px solid #ded8f5; border-radius:22px;
+  background:linear-gradient(135deg,#f0edfc 0%,#fff 62%,#fbf5e9 100%);
+  box-shadow:var(--shadow)
+}
+.nsh-creator-copy h2{margin:0 0 .35em; font-size:25px}
+.nsh-creator-copy p{margin-bottom:.85em}
+.nsh-creator-kicker{
+  display:block; margin-bottom:5px; color:var(--gold-soft); font-size:12px;
+  font-weight:600; letter-spacing:.12em; text-transform:uppercase
+}
+.nsh-youtube-link{
+  display:inline-flex; align-items:center; gap:9px; margin-top:2px; padding:10px 16px;
+  border-radius:999px; color:#fff; font-size:14px; font-weight:600;
+  background:linear-gradient(135deg,var(--violet-2),var(--indigo));
+  box-shadow:0 10px 22px -14px rgba(67,57,138,.7)
+}
+.nsh-youtube-link:hover{color:#fff; filter:brightness(1.05)}
+.nsh-youtube-link svg{width:18px; height:18px; flex:0 0 auto}
 .nsh-cta{
   margin:2.4em 0; padding:28px; border-radius:22px; text-align:center;
   background:linear-gradient(135deg,#f0edfc,#faf8ff 70%);
@@ -189,6 +209,7 @@ li{margin:.3em 0}
   .nsh-nav-links{display:flex;gap:0}
   .nsh-nav-links>a:not(.nsh-cta-btn){display:none}
   .nsh-cta-btn{padding:9px 13px;font-size:13px}
+  .nsh-creator-card{padding:22px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

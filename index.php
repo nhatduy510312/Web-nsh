@@ -203,6 +203,71 @@ h1{
 .btn:hover{ transform:translateY(-2px); box-shadow:0 18px 30px -10px rgba(74,63,140,.6); }
 .btn:active{ transform:translateY(0); }
 
+.my-share-invite{
+    position:relative;
+    width:100%;
+    max-width:640px;
+    margin:26px auto 0;
+    padding:28px 30px;
+    overflow:hidden;
+    border:1px solid #DED8F5;
+    border-radius:22px;
+    background:linear-gradient(135deg,#FFFFFF 0%,#F2EFFD 68%,#F8F0E1 100%);
+    box-shadow:0 24px 48px -34px rgba(67,57,138,.55);
+}
+.my-share-invite::after{
+    content:"";
+    position:absolute;
+    right:-44px;
+    bottom:-58px;
+    width:150px;
+    height:150px;
+    border:1px solid rgba(184,149,74,.28);
+    border-radius:50%;
+    box-shadow:0 0 0 26px rgba(184,149,74,.06);
+    pointer-events:none;
+}
+.my-share-invite__kicker{
+    margin:0 0 7px;
+    color:var(--gold);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+}
+.my-share-invite h2{
+    position:relative;
+    margin:0 0 9px;
+    color:var(--ink);
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:25px;
+    line-height:1.25;
+}
+.my-share-invite__text{
+    position:relative;
+    max-width:520px;
+    margin:0 0 18px;
+    color:#625D80;
+    font-size:14.5px;
+    line-height:1.7;
+}
+.my-share-invite__link{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:11px 17px;
+    border-radius:999px;
+    color:#fff;
+    background:linear-gradient(135deg,#7A69E0 0%,#4A3F8C 100%);
+    box-shadow:0 10px 22px -12px rgba(74,63,140,.65);
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+}
+.my-share-invite__link:hover{ filter:brightness(1.05); }
+.my-share-invite__link svg{ width:18px; height:18px; flex:0 0 auto; }
+
 /* Popup giới thiệu Ghé cafe */
 .cafe-popup{
     position:fixed;
@@ -271,6 +336,8 @@ body.popup-open{ overflow:hidden; }
 @media (max-width:540px){
     .card{ padding:34px 24px 30px; border-radius:20px; }
     h1{ font-size:33px; }
+    .my-share-invite{ padding:24px; }
+    .my-share-invite h2{ font-size:23px; }
 }
 </style>
 </head>
@@ -421,6 +488,16 @@ body.popup-open{ overflow:hidden; }
     </div>
 
 </div>
+
+<section class="my-share-invite" aria-labelledby="my-share-title">
+  <p class="my-share-invite__kicker">Góc chia sẻ của My</p>
+  <h2 id="my-share-title">Không chỉ là những con số</h2>
+  <p class="my-share-invite__text">Nếu bạn quan tâm đến hành trình hiểu mình, trải nghiệm sống và những góc nhìn thực tế, hãy ghé thăm My Share — kênh chia sẻ tri thức và trải nghiệm cá nhân của My, người xây dựng website này.</p>
+  <a class="my-share-invite__link" data-youtube-placement="home-invite" href="https://www.youtube.com/@mysharedalat" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+    Ghé thăm My Share
+  </a>
+</section>
 
 <footer style="max-width:640px;margin:30px auto 50px;padding:0 24px;text-align:center;color:var(--muted);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.7">
   <div style="height:1px;background:var(--line);margin-bottom:18px"></div>

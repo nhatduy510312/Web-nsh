@@ -11,6 +11,13 @@ $jsonld = [[
     'description' => 'Mục đích, phương pháp tính, nguyên tắc biên soạn và thông tin liên hệ của công cụ Nhân Số Học.',
     'inLanguage' => 'vi',
     'isPartOf' => ['@id' => NSH_BASE_URL . '/#website'],
+], [
+    '@context' => 'https://schema.org',
+    '@type' => 'Person',
+    '@id' => $canonical . '#my',
+    'name' => 'My',
+    'description' => 'Người xây dựng website Nhân Số Học và sáng tạo nội dung tại kênh YouTube My Share.',
+    'sameAs' => [NSH_YOUTUBE_URL],
 ]];
 
 nsh_render_head([
@@ -29,6 +36,19 @@ nsh_render_head([
 <article>
   <h1>Giới thiệu &amp; phương pháp</h1>
   <p class="nsh-lead">Website được xây dựng để giúp người dùng tự khám phá các chỉ số nhân số học theo cách dễ hiểu, minh bạch phép tính và phù hợp với góc nhìn văn hóa Á Đông.</p>
+
+  <section class="nsh-creator-card" aria-labelledby="nsh-creator-title">
+    <div class="nsh-creator-copy">
+      <span class="nsh-creator-kicker">Người đứng sau website</span>
+      <h2 id="nsh-creator-title">Gặp gỡ My</h2>
+      <p>My là người xây dựng website này, đồng thời sáng tạo nội dung tại <strong>My Share</strong> — nơi chia sẻ tri thức, trải nghiệm cá nhân và những góc nhìn giúp mỗi người thấu hiểu chính mình, từ đó lựa chọn cách sống phù hợp hơn.</p>
+      <p>Website Nhân Số Học là một trong những công cụ My xây dựng với mong muốn giúp bạn có thêm một góc nhìn để quan sát và khám phá bản thân. My Share không phải kênh chuyên về nhân số học; đó là không gian chia sẻ rộng hơn về tri thức và trải nghiệm sống.</p>
+      <a class="nsh-youtube-link" data-youtube-placement="about-creator" href="<?= nsh_esc(NSH_YOUTUBE_URL) ?>" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+        Khám phá My Share trên YouTube
+      </a>
+    </div>
+  </section>
 
   <h2>Công cụ này sử dụng phương pháp nào?</h2>
   <div class="nsh-card">

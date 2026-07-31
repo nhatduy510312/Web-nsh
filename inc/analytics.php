@@ -33,5 +33,13 @@ document.addEventListener('click', function(event) {
   var link = event.target.closest && event.target.closest('.nsh-sh a');
   if (link && link.id === 'nshShFb') window.nshTrack('share_channel_clicked', {channel: 'facebook', report_type: 'numerology'});
 });
+document.addEventListener('click', function(event) {
+  var link = event.target.closest && event.target.closest('a[data-youtube-placement]');
+  if (!link) return;
+  window.nshTrack('youtube_channel_click', {
+    cta_placement: link.getAttribute('data-youtube-placement'),
+    page_path: window.location.pathname
+  });
+});
 </script>
 <?php }
