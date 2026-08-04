@@ -6,6 +6,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/date-input.js" defer></script>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <title>Gợi ý đặt tên — Nhân Số Học</title>
 
@@ -165,7 +166,7 @@ h1{
 
         <div class="field">
             <label>Ngày sinh dương lịch</label>
-            <input type="text" name="solar_birth" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="bday" maxlength="10" enterkeyhint="go"
+            <input type="text" name="solar_birth" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input autocomplete="bday" maxlength="10" enterkeyhint="go"
                 pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
         </div>
 

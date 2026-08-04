@@ -6,6 +6,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/date-input.js" defer></script>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <title>Nhân Số Học: Tra Cứu Con Số Chủ Đạo Miễn Phí</title>
 <meta name="description" content="Tra cứu Nhân Số Học miễn phí theo ngày sinh và họ tên: con số chủ đạo, biểu đồ ngày sinh, năm cá nhân, độ hợp đôi và gợi ý đặt tên.">
@@ -400,7 +401,7 @@ body.popup-open{ overflow:hidden; }
 
             <div class="field">
                 <label>Ngày sinh dương lịch</label>
-                <input type="text" name="solar_birth" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="bday" maxlength="10" enterkeyhint="next"
+                <input type="text" name="solar_birth" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input autocomplete="bday" maxlength="10" enterkeyhint="next"
                     pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
             </div>
 
@@ -408,7 +409,7 @@ body.popup-open{ overflow:hidden; }
                 <label>Ngày sinh trên giấy tờ
                     <span class="label-note">— để trống nếu trùng ngày dương lịch</span>
                 </label>
-                <input type="text" name="document_birth" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" enterkeyhint="next"
+                <input type="text" name="document_birth" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="next"
                     pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991">
             </div>
 
@@ -442,7 +443,7 @@ body.popup-open{ overflow:hidden; }
                     </div>
                     <div class="field">
                         <label>Ngày sinh (dương lịch)</label>
-                        <input type="text" name="dob_a" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" enterkeyhint="next" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+                        <input type="text" name="dob_a" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="next" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
                     </div>
                 </div>
                 <div class="pcol">
@@ -453,7 +454,7 @@ body.popup-open{ overflow:hidden; }
                     </div>
                     <div class="field">
                         <label>Ngày sinh (dương lịch)</label>
-                        <input type="text" name="dob_b" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" enterkeyhint="go" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+                        <input type="text" name="dob_b" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="go" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
                     </div>
                 </div>
             </div>
@@ -470,7 +471,7 @@ body.popup-open{ overflow:hidden; }
 
             <div class="field">
                 <label>Ngày sinh dương lịch</label>
-                <input type="text" name="solar_birth" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="bday" maxlength="10" enterkeyhint="go"
+                <input type="text" name="solar_birth" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input autocomplete="bday" maxlength="10" enterkeyhint="go"
                     pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
             </div>
 

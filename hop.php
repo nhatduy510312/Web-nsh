@@ -101,6 +101,7 @@ $metaDesc  = 'Nhập ngày sinh của hai người để xem con số chủ đ�
 <?php require_once __DIR__ . '/inc/analytics.php'; nsh_analytics(); ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/date-input.js" defer></script>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <title><?= nshHopEsc($metaTitle) ?></title>
 <meta name="description" content="<?= nshHopEsc($metaDesc) ?>">
@@ -188,14 +189,14 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
         <label>Họ tên <span class="note">— không bắt buộc</span></label>
         <input type="text" name="name_a" value="<?= nshHopEsc($nameA) ?>" placeholder="Ví dụ: Lan" maxlength="100" enterkeyhint="next">
         <label>Ngày sinh (dương lịch)</label>
-        <input type="text" name="dob_a" value="<?= nshHopEsc($dobA) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" enterkeyhint="next" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+        <input type="text" name="dob_a" value="<?= nshHopEsc($dobA) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="next" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
       </div>
       <div class="pcol">
         <h3>Người thứ hai</h3>
         <label>Họ tên <span class="note">— không bắt buộc</span></label>
         <input type="text" name="name_b" value="<?= nshHopEsc($nameB) ?>" placeholder="Ví dụ: Minh" maxlength="100" enterkeyhint="next">
         <label>Ngày sinh (dương lịch)</label>
-        <input type="text" name="dob_b" value="<?= nshHopEsc($dobB) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" enterkeyhint="go" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+        <input type="text" name="dob_b" value="<?= nshHopEsc($dobB) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="go" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
       </div>
     </div>
     <button class="btn" type="submit">Xem độ hợp</button>
