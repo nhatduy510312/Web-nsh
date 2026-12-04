@@ -22,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // 1) Render HTML của trang kết quả (calculate.php dùng $_POST sẵn có)
 ob_start();
+$nshPdfRender = true;
 include __DIR__ . '/calculate.php';
 $html = ob_get_clean();
 

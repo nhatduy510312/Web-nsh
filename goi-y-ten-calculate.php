@@ -131,12 +131,9 @@ for($n = 1; $n <= 9; $n++){
 <?php require_once __DIR__ . '/inc/analytics.php'; nsh_analytics(); ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<title>Gợi ý đặt tên — Nhân Số Học</title>
+<title>Kết quả gợi ý đặt tên | Nhân Số Học</title>
+<meta name="robots" content="noindex, follow">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -263,10 +260,13 @@ h3{ font-family:'Playfair Display',Georgia,serif; font-size:20px; margin:30px 0 
 .interpret-item-body li{ margin-bottom:6px; }
 .interpret-item-body p{ margin:0 0 8px; }
 </style>
+<?php require_once __DIR__ . '/inc/site.php'; nsh_assets(); ?>
+<link rel="stylesheet" href="<?= nsh_asset_url('/assets/tool.css') ?>">
 </head>
 
-<body>
-<div class="wrap">
+<body class="nsh-tool-page">
+<?php nsh_render_nav(); ?>
+<main class="wrap nsh-main" id="noi-dung" tabindex="-1">
 <div class="card">
 
     <div class="head">
@@ -324,7 +324,7 @@ h3{ font-family:'Playfair Display',Georgia,serif; font-size:20px; margin:30px 0 
     <h3>Thử đặt tên gọi</h3>
     <p class="note center">Gõ thử tên gọi bạn đang cân nhắc — biểu đồ bên dưới sẽ tự cập nhật ngay, số từ tên hiện màu đỏ.</p>
     <div class="try-wrap">
-        <input type="text" id="try-name-input" class="try-input" placeholder="vd: Gia Hân" autocomplete="off">
+        <input type="text" id="try-name-input" class="try-input" aria-label="Tên muốn thử" placeholder="vd: Gia Hân" autocomplete="off">
     </div>
     <div class="chart-wrap"><?= $preview_svg ?></div>
     <div class="try-legend">
@@ -352,10 +352,11 @@ h3{ font-family:'Playfair Display',Georgia,serif; font-size:20px; margin:30px 0 
 </div>
 
 <?php if($solar_birth): ?>
+<p class="nsh-tool-guide"><a href="/bai-viet/cach-dat-ten-theo-bieu-do-ngay-sinh">Cách thử tên theo biểu đồ ngày sinh</a></p>
 <?php nsh_support_all(); ?>
 <?php endif; ?>
 
-</div>
+</main>
 
 <?php if($preview_svg): ?>
 <script>
@@ -497,5 +498,6 @@ h3{ font-family:'Playfair Display',Georgia,serif; font-size:20px; margin:30px 0 
 <?php endif; ?>
 
 <?php if($solar_birth): ?><script>if (window.nshTrack) window.nshTrack('name_suggestion_completed');</script><?php endif; ?>
+<?php nsh_site_footer('tool-footer'); ?>
 </body>
 </html>

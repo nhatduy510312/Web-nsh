@@ -1,48 +1,42 @@
 (function () {
     'use strict';
 
-    function formatDigits(value) {
-        var digits = String(value || '').replace(/\D/g, '').slice(0, 8);
-
-        if (digits.length <= 2) return digits;
-        if (digits.length <= 4) return digits.slice(0, 2) + '/' + digits.slice(2);
-
-        return digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
+    function dateParts(value) {
+        const separated = value.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+        return separated || value.match(/^(\d{2})(\d{2})(\d{4})$/);
     }
 
-    function normalizeDate(value) {
-        var match = String(value || '').trim().match(/^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})$/);
+    function updateDate(input, format) {
+        const value = input.value.trim();
+        const parts = dateParts(value);
+        input.setCustomValidity('');
+        if (!parts) return;
 
-        if (match) {
-            return match[1].padStart(2, '0') + '/' + match[2].padStart(2, '0') + '/' + match[3];
+        const [, day, month, year] = parts;
+        const y = Number(year);
+        const m = Number(month);
+        const d = Number(day);
+        const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+        const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+        if (format || /^\d{8}$/.test(value) || /[.\-]/.test(value)) {
+            input.value = [day.padStart(2, '0'), month.padStart(2, '0'), year].join('/');
         }
-
-        return formatDigits(value);
+        if (y < 1 || m < 1 || m > 12 || d < 1 || d > days[m - 1]) {
+            input.setCustomValidity('Ngày này không hợp lệ. Vui lòng kiểm tra lại ngày, tháng và năm.');
+        }
     }
 
-    function moveCaretToEnd(input) {
-        if (typeof input.setSelectionRange !== 'function') return;
-        var end = input.value.length;
-        input.setSelectionRange(end, end);
-    }
-
-    function initializeDateInput(input) {
-        input.value = normalizeDate(input.value);
-
-        input.addEventListener('input', function () {
-            input.value = formatDigits(input.value);
-            moveCaretToEnd(input);
-        });
-
-        input.addEventListener('paste', function (event) {
-            var clipboard = event.clipboardData;
-            if (!clipboard) return;
-
+    for (const input of document.querySelectorAll('[data-date-input]')) {
+        updateDate(input, true);
+        input.addEventListener('input', () => updateDate(input, false));
+        input.addEventListener('blur', () => updateDate(input, true));
+        input.addEventListener('paste', (event) => {
+            const value = event.clipboardData?.getData('text').trim();
+            if (!value || !dateParts(value)) return;
             event.preventDefault();
-            input.value = normalizeDate(clipboard.getData('text'));
-            moveCaretToEnd(input);
+            input.value = value;
+            updateDate(input, true);
         });
     }
-
-    document.querySelectorAll('[data-date-input]').forEach(initializeDateInput);
 })();

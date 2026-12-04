@@ -101,17 +101,12 @@ $metaDesc  = 'Nhập ngày sinh của hai người để xem con số chủ đ�
 <?php require_once __DIR__ . '/inc/analytics.php'; nsh_analytics(); ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/date-input.js" defer></script>
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <title><?= nshHopEsc($metaTitle) ?></title>
 <meta name="description" content="<?= nshHopEsc($metaDesc) ?>">
 <link rel="canonical" href="<?= nshHopEsc(NSH_SITE_HOME . '/hop.php') ?>">
 <meta property="og:title" content="<?= nshHopEsc($metaTitle) ?>">
 <meta property="og:description" content="<?= nshHopEsc($metaDesc) ?>">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#221C46;--indigo:#43398A;--violet:#6D5DD3;--violet-soft:#EEEBFB;--gold:#B8954A;--line:#E7E4F3;--muted:#8B87A8}
 *{box-sizing:border-box}
@@ -172,9 +167,13 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
 .sh-close{margin-top:10px;background:none;border:none;color:#8B87A8;cursor:pointer;font-size:13.5px;text-decoration:underline}
 @media print{.sh,.btn{display:none}}
 </style>
+<?php require_once __DIR__ . '/inc/site.php'; nsh_assets(); ?>
+<link rel="stylesheet" href="<?= nsh_asset_url('/assets/tool.css') ?>">
+<script src="<?= nsh_asset_url('/date-input.js') ?>" defer></script>
 </head>
-<body>
-<div class="wrap">
+<body class="nsh-tool-page">
+<?php nsh_render_nav(); ?>
+<main class="wrap nsh-main" id="noi-dung" tabindex="-1">
   <div class="head">
     <p class="eyebrow">Thần số học · Pythagoras</p>
     <h1>Tra độ hợp đôi</h1>
@@ -186,17 +185,17 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
     <div class="two">
       <div class="pcol">
         <h3>Người thứ nhất</h3>
-        <label>Họ tên <span class="note">— không bắt buộc</span></label>
-        <input type="text" name="name_a" value="<?= nshHopEsc($nameA) ?>" placeholder="Ví dụ: Lan" maxlength="100" enterkeyhint="next">
-        <label>Ngày sinh (dương lịch)</label>
-        <input type="text" name="dob_a" value="<?= nshHopEsc($dobA) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="next" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+        <label for="name_a">Họ tên <span class="note">— không bắt buộc</span></label>
+        <input id="name_a" type="text" name="name_a" value="<?= nshHopEsc($nameA) ?>" placeholder="Ví dụ: Lan" maxlength="100" enterkeyhint="next">
+        <label for="dob_a">Ngày sinh (dương lịch)</label>
+        <input id="dob_a" type="text" name="dob_a" value="<?= nshHopEsc($dobA) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="next" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
       </div>
       <div class="pcol">
         <h3>Người thứ hai</h3>
-        <label>Họ tên <span class="note">— không bắt buộc</span></label>
-        <input type="text" name="name_b" value="<?= nshHopEsc($nameB) ?>" placeholder="Ví dụ: Minh" maxlength="100" enterkeyhint="next">
-        <label>Ngày sinh (dương lịch)</label>
-        <input type="text" name="dob_b" value="<?= nshHopEsc($dobB) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="go" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+        <label for="name_b">Họ tên <span class="note">— không bắt buộc</span></label>
+        <input id="name_b" type="text" name="name_b" value="<?= nshHopEsc($nameB) ?>" placeholder="Ví dụ: Minh" maxlength="100" enterkeyhint="next">
+        <label for="dob_b">Ngày sinh (dương lịch)</label>
+        <input id="dob_b" type="text" name="dob_b" value="<?= nshHopEsc($dobB) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="go" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
       </div>
     </div>
     <button class="btn" type="submit">Xem độ hợp</button>
@@ -316,7 +315,23 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
     };
     window.nshHopShareClose=function(){document.getElementById('nshHopOvl').classList.remove('on');};
     window.nshHopShareDownload=function(){if(window.nshTrack)window.nshTrack('share_image_downloaded',{report_type:'compatibility'});if(!drawn)draw();var a=document.createElement('a');a.download='do-hop-than-so-hoc.png';a.href=document.getElementById('nshHopCanvas').toDataURL('image/png');a.click();};
-    window.nshHopShareNative=function(){if(window.nshTrack)window.nshTrack('share_native_clicked',{report_type:'compatibility'});if(!drawn)draw();document.getElementById('nshHopCanvas').toBlob(function(b){if(!b){window.nshHopShareDownload();return;}var f=new File([b],'do-hop-than-so-hoc.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f],text:cap(),title:'Độ hợp đôi'}).catch(function(){});}else{window.nshHopShareDownload();alert('Ảnh đã được tải về máy. Bạn hãy đăng lên Facebook/Zalo kèm caption nhé!');}},'image/png',0.95);};
+    window.nshHopShareNative = function () {
+      if (window.nshTrack) window.nshTrack('share_native_clicked', {report_type: 'compatibility'});
+      if (!drawn) draw();
+      document.getElementById('nshHopCanvas').toBlob(function (blob) {
+        if (!blob) {
+          window.nshHopShareDownload();
+          return;
+        }
+        var file = new File([blob], 'do-hop-than-so-hoc.png', {type: 'image/png'});
+        var payload = {files: [file], text: cap(), title: 'Độ hợp đôi'};
+        if (navigator.share && navigator.canShare && navigator.canShare(payload)) {
+          navigator.share(payload).catch(function () {});
+        } else {
+          window.nshHopShareDownload();
+        }
+      }, 'image/png', 0.95);
+    };
     window.nshHopShareCaption=function(btn){if(window.nshTrack)window.nshTrack('share_caption_copied',{report_type:'compatibility'});var t=cap();var d=function(){if(btn){var o=btn.textContent;btn.textContent='Đã sao chép!';setTimeout(function(){btn.textContent=o;},1600);}};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(d);}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);d();}};
   })();
   </script>
@@ -325,9 +340,10 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
   <?php endif; ?>
 
   <div class="links">
-    <a href="index.php">← Tra cứu thần số học đầy đủ</a> &nbsp;·&nbsp; <a href="kien-thuc.php">Kiến thức</a>
+    <a href="/bai-viet/cach-doc-ket-qua-do-hop-doi-than-so-hoc">Cách đọc kết quả độ hợp đôi</a>
   </div>
-</div>
+</main>
 <?php if ($result): ?><script>if (window.nshTrack) window.nshTrack('compatibility_completed');</script><?php endif; ?>
+<?php nsh_site_footer('tool-footer'); ?>
 </body>
 </html>

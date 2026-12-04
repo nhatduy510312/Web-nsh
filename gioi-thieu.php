@@ -21,6 +21,7 @@ $jsonld = [[
 ]];
 
 nsh_render_head([
+    'section'     => 'about',
     'title' => 'Giới thiệu & phương pháp — ' . NSH_SITE_NAME,
     'description' => 'Tìm hiểu mục đích, phương pháp tính, nguyên tắc biên soạn và người phụ trách nội dung của công cụ Nhân Số Học.',
     'canonical' => $canonical,

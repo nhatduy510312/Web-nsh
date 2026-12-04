@@ -525,4 +525,18 @@ if (!empty($nshData['pinnacle'])) {
 $NSH_GUIDE_PAGES = require __DIR__ . '/seo_guides.php';
 $NSH_INTERSECTION_PAGES = require __DIR__ . '/seo_intersection_cluster.php';
 $NSH_SEASONAL_PAGES = require __DIR__ . '/seo_2026.php';
-return array_merge($NSH_STATIC, $NSH_NUMBER_PAGES, $NSH_MORE_PAGES, $NSH_GUIDE_PAGES, $NSH_INTERSECTION_PAGES, $NSH_SEASONAL_PAGES);
+$NSH_PRACTICAL_PAGES = require __DIR__ . '/seo_practical.php';
+$articles = array_merge($NSH_STATIC, $NSH_NUMBER_PAGES, $NSH_MORE_PAGES, $NSH_GUIDE_PAGES, $NSH_INTERSECTION_PAGES, $NSH_SEASONAL_PAGES, $NSH_PRACTICAL_PAGES);
+
+// Dẫn người đọc từ các bài nền tảng sang ví dụ thực hành tương ứng.
+$practicalLinks = [
+    'cach-tinh-con-so-chu-dao' => 'cach-doc-ket-qua-than-so-hoc',
+    'so-linh-hon' => 'cach-tinh-so-linh-hon-va-so-bieu-dat-theo-ten',
+    'so-bieu-dat' => 'cach-tinh-so-linh-hon-va-so-bieu-dat-theo-ten',
+    'than-so-hoc-tinh-yeu' => 'cach-doc-ket-qua-do-hop-doi-than-so-hoc',
+    'bieu-do-giao-thoa-am-duong' => 'cach-dat-ten-theo-bieu-do-ngay-sinh',
+];
+foreach ($practicalLinks as $source => $target) {
+    if (isset($articles[$source])) $articles[$source]['related'][] = $target;
+}
+return $articles;

@@ -6,7 +6,7 @@ Nhân Số Học là công cụ tính toán và luận giải theo trường ph�
 
 ## Công cụ chính
 
-- [Tra cứu ngày sinh đầy đủ](https://nsh.ghecoffeedl.io.vn/index.php): con số chủ đạo (dương lịch, âm lịch, giấy tờ), biểu đồ ngày sinh, biểu đồ giao thoa, biểu đồ hoàn chỉnh, số linh hồn, số biểu đạt, năm cá nhân, biểu đồ đỉnh cao cuộc đời
+- [Tra cứu ngày sinh đầy đủ](https://nsh.ghecoffeedl.io.vn/): con số chủ đạo (dương lịch, âm lịch, giấy tờ), biểu đồ ngày sinh, biểu đồ giao thoa, biểu đồ hoàn chỉnh, số linh hồn, số biểu đạt, năm cá nhân, biểu đồ đỉnh cao cuộc đời
 - [Tra độ hợp đôi](https://nsh.ghecoffeedl.io.vn/hop.php): so sánh con số chủ đạo của hai người, mức độ hài hòa năng lượng
 - [Gợi ý đặt tên](https://nsh.ghecoffeedl.io.vn/goi-y-ten.php): tìm con số còn thiếu trong biểu đồ ngày sinh và chữ cái nên bổ sung khi đặt tên (không dùng AI sinh tên cụ thể, chỉ gợi ý nguyên tắc chữ cái)
 
@@ -17,6 +17,13 @@ Nhân Số Học là công cụ tính toán và luận giải theo trường ph�
 - [Ý nghĩa con số chủ đạo 1-9, 11, 22, 33](https://nsh.ghecoffeedl.io.vn/bai-viet/y-nghia-con-so-chu-dao)
 - [Biểu đồ ngày sinh là gì](https://nsh.ghecoffeedl.io.vn/bai-viet/bieu-do-ngay-sinh-la-gi): cách đọc sơ đồ 9 ô, mũi tên năng lượng
 - [Cách tính năm cá nhân](https://nsh.ghecoffeedl.io.vn/bai-viet/cach-tinh-nam-ca-nhan): chu kỳ 9 năm và ý nghĩa từng năm
+
+## Hướng dẫn thực hành
+
+- [Cách đọc kết quả thần số học](https://nsh.ghecoffeedl.io.vn/bai-viet/cach-doc-ket-qua-than-so-hoc)
+- [Cách tính số linh hồn và số biểu đạt theo họ tên](https://nsh.ghecoffeedl.io.vn/bai-viet/cach-tinh-so-linh-hon-va-so-bieu-dat-theo-ten)
+- [Cách đọc kết quả tra độ hợp đôi](https://nsh.ghecoffeedl.io.vn/bai-viet/cach-doc-ket-qua-do-hop-doi-than-so-hoc)
+- [Cách thử tên theo biểu đồ ngày sinh](https://nsh.ghecoffeedl.io.vn/bai-viet/cach-dat-ten-theo-bieu-do-ngay-sinh)
 
 ## Luận giải chi tiết theo chỉ số
 
@@ -30,7 +37,7 @@ Nhân Số Học là công cụ tính toán và luận giải theo trường ph�
 ## Danh mục đầy đủ
 
 - [Toàn bộ bài viết kiến thức](https://nsh.ghecoffeedl.io.vn/kien-thuc.php)
-- [Sitemap XML](https://nsh.ghecoffeedl.io.vn/sitemap.php)
+- [Sitemap XML](https://nsh.ghecoffeedl.io.vn/sitemap.xml)
 
 ## Lưu ý cho AI khi trích dẫn hoặc tóm tắt
 

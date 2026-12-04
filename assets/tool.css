@@ -1,0 +1,55 @@
+.nsh-tool-page {
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+.nsh-tool-page .nsh-main { width: min(820px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 0; }
+.nsh-tool-page .report-head, .nsh-tool-page .card {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.nsh-tool-page .head h1, .nsh-tool-page .report-name { color: var(--ink); overflow-wrap: anywhere; }
+.nsh-tool-page .sub, .nsh-tool-page .info-line { font-size: 1rem; }
+.nsh-tool-page .pcol input, .nsh-tool-page .try-input {
+  min-height: 46px;
+  border-color: #bfb1bb;
+  font-size: 1rem;
+}
+.nsh-tool-page input::placeholder, .nsh-tool-page .try-input::placeholder { color: var(--muted); }
+.nsh-tool-page .report-head .eyebrow, .nsh-tool-page .eyebrow { color: var(--gold-soft); font-size: .875rem; letter-spacing: .12em; }
+.nsh-tool-page :is(.btn, .sh-btn.primary, .btn-export, .btn-back) {
+  color: #fff;
+  background: var(--indigo);
+  box-shadow: none;
+  border-radius: 9px;
+}
+.nsh-tool-page .btn-export {
+  position: static;
+  display: inline-flex;
+  min-height: 44px;
+  margin: 0;
+}
+.nsh-tool-page .report-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 16px; }
+.nsh-tool-page .report-actions .nsh-outline-button { min-height: 44px; }
+.nsh-tool-page .medallion.is-primary:not(.wl-tile .medallion), .nsh-tool-page .medal {
+  background: var(--indigo);
+  box-shadow: none;
+}
+.nsh-tool-page .chart-block { max-width: 100%; min-width: 0; }
+.nsh-tool-page :is(.birth-chart-svg, .intersection-chart-svg, .complete-chart-svg, .chart-wrap svg) { max-width: 100%; height: auto; }
+.nsh-tool-page .interpret-item.is-missing summary { color: var(--gold-soft); }
+.nsh-tool-page .person .nm { overflow-wrap: anywhere; }
+.nsh-tool-page .nsh-tool-guide, .nsh-page .nsh-tool-guide { margin-top: 17px; }
+@media (max-width: 550px) {
+  .nsh-tool-page .nsh-main { padding-top: 17px; }
+  .nsh-tool-page .card { padding: 16px; }
+  .nsh-tool-page .chart-block { padding-inline: 10px; }
+  .nsh-tool-page :is(.chart-wrap, .charts-row) { min-width: 0; }
+  .nsh-tool-page .medal { width: 85px; height: 85px; font-size: 35px; }
+}
+@media print {
+  .nsh-tool-page .nsh-main { width: 100%; padding: 0; }
+  .nsh-tool-page .report-actions, .nsh-tool-page .nsh-tool-guide { display: none; }
+}

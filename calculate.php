@@ -223,17 +223,15 @@ $pinnacle_svg = $pinnacle_data ? renderPinnacleChartSvg($pinnacle_data) : null;
 
 ?>
 
+<?php $isPdf = !empty($nshPdfRender); ?>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <?php require_once __DIR__ . '/inc/analytics.php'; nsh_analytics(); ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<title>Kết quả</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<title>Kết quả tra cứu | Nhân Số Học</title>
+<meta name="robots" content="noindex, follow">
 
 <style>
 :root{
@@ -264,6 +262,7 @@ body{
 }
 
 .report{
+    display:block;
     max-width:780px;
     margin:0 auto;
 }
@@ -564,13 +563,24 @@ details.interpret-item.wl-tile > summary::before{ display:none; }
 
 </style>
 
+<?php if (!$isPdf):
+    require_once __DIR__ . '/inc/site.php';
+    nsh_assets(); ?>
+<link rel="stylesheet" href="<?= nsh_asset_url('/assets/tool.css') ?>">
+<?php endif; ?>
 </head>
-<body>
+<body class="nsh-tool-page">
+<?php if (!$isPdf) nsh_render_nav(); ?>
 
+<main class="report nsh-main" id="noi-dung" tabindex="-1">
+<?php if (!$isPdf): ?>
+<div class="report-actions">
+    <a class="nsh-outline-button" href="/#tra-cuu">Tra cứu người khác</a>
 <button type="button" id="btn-export" class="btn-export" title="Xuất toàn bộ kết quả ra PDF">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     Xuất PDF
 </button>
+</div>
 
 <!-- Form ẩn gửi lại dữ liệu để tạo PDF phía server (có đánh số trang) -->
 <form id="pdf-form" action="export_pdf.php" method="post" target="_blank" style="display:none">
@@ -580,8 +590,7 @@ details.interpret-item.wl-tile > summary::before{ display:none; }
     <input type="hidden" name="document_birth" value="<?= htmlspecialchars($_POST['document_birth'] ?? '') ?>">
     <input type="hidden" name="pinnacle_date"  value="<?= htmlspecialchars($_POST['pinnacle_date'] ?? 'solar') ?>">
 </form>
-
-<div class="report">
+<?php endif; ?>
 
 <div class="report-head">
     <p class="eyebrow">Bản đồ thần số</p>
@@ -911,15 +920,9 @@ details.interpret-item.wl-tile > summary::before{ display:none; }
 <?php endif; ?>
 
 <?php require_once __DIR__ . '/inc/share.php'; nsh_share_widget(['name'=>$full_name,'cscd'=>$life_solar,'soul'=>$soul_number,'expr'=>$expr_number,'dob'=>($solar_birth ? formatDate($solar_birth) : '')]); ?>
-<div style="text-align:center;margin-top:14px">
-  <a href="index.php" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--indigo);font-weight:600;font-size:15px;text-decoration:none">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-    Tra cứu người khác
-  </a>
-</div>
+<p class="nsh-tool-guide"><a href="/bai-viet/cach-doc-ket-qua-than-so-hoc">Cách đọc kết quả thần số học</a></p>
 <?php require_once __DIR__ . '/inc/support.php'; nsh_support_all(); ?>
-
-</div>
+</main>
 
 <!-- Popup ý nghĩa bộ số trong biểu đồ hoàn chỉnh -->
 <div id="nsh-popup-overlay">
@@ -1047,5 +1050,6 @@ details.interpret-item.wl-tile > summary::before{ display:none; }
 </script>
 
 <script>if (window.nshTrack) window.nshTrack('calculation_completed', {report_type: 'numerology'});</script>
+<?php if (!$isPdf) nsh_site_footer('tool-footer'); ?>
 </body>
 </html>
