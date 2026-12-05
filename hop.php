@@ -12,22 +12,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 */
 require_once __DIR__ . '/helpers/Numerology.php';
 require_once __DIR__ . '/helpers/Content.php';
+require_once __DIR__ . '/inc/forms.php';
 
 if (!defined('NSH_SITE_DOMAIN')) define('NSH_SITE_DOMAIN', 'nsh.ghecoffeedl.io.vn');
 if (!defined('NSH_SITE_HOME'))   define('NSH_SITE_HOME', 'https://' . NSH_SITE_DOMAIN);
 
 function nshHopEsc($s){ return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
-
-function nshHopParseDmy($dmy){
-    $p = explode('/', trim((string)$dmy));
-    if (count($p) !== 3) return null;
-    $d = str_pad($p[0], 2, '0', STR_PAD_LEFT);
-    $m = str_pad($p[1], 2, '0', STR_PAD_LEFT);
-    $y = $p[2];
-    $ymd = "$y-$m-$d";
-    $dt = DateTime::createFromFormat('Y-m-d', $ymd);
-    return ($dt && $dt->format('Y-m-d') === $ymd) ? $ymd : null;
-}
 
 $NSH_TRAIT = [
     1 => 'quyết đoán, dẫn dắt', 2 => 'thấu cảm, hòa giải', 3 => 'vui vẻ, sáng tạo',
@@ -72,10 +62,11 @@ $A = $B = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $submitted = true;
     $nameA = trim($_POST['name_a'] ?? ''); $nameB = trim($_POST['name_b'] ?? '');
-    $dobA  = trim($_POST['dob_a'] ?? '');  $dobB  = trim($_POST['dob_b'] ?? '');
-    $ya = nshHopParseDmy($dobA); $yb = nshHopParseDmy($dobB);
+    $dobA = is_string($_POST['dob_a'] ?? null) ? $_POST['dob_a'] : '';
+    $dobB = is_string($_POST['dob_b'] ?? null) ? $_POST['dob_b'] : '';
+    $ya = nsh_parse_date_input($dobA); $yb = nsh_parse_date_input($dobB);
     if (!$ya || !$yb) {
-        $err = 'Vui lòng nhập ngày sinh của cả hai người theo định dạng dd/mm/yyyy.';
+        $err = 'Kiểm tra ngày sinh của cả hai người theo thứ tự ngày, tháng, năm. Ví dụ 09/01/1991 hoặc 09011991.';
     } else {
         $A = ['name'=>$nameA !== '' ? $nameA : 'Người thứ nhất', 'life'=>lifePathNumber($ya), 'single'=>reduceToSingle(lifePathNumber($ya))];
         $B = ['name'=>$nameB !== '' ? $nameB : 'Người thứ hai',  'life'=>lifePathNumber($yb), 'single'=>reduceToSingle(lifePathNumber($yb))];
@@ -188,14 +179,14 @@ input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--v
         <label for="name_a">Họ tên <span class="note">— không bắt buộc</span></label>
         <input id="name_a" type="text" name="name_a" value="<?= nshHopEsc($nameA) ?>" placeholder="Ví dụ: Lan" maxlength="100" enterkeyhint="next">
         <label for="dob_a">Ngày sinh (dương lịch)</label>
-        <input id="dob_a" type="text" name="dob_a" value="<?= nshHopEsc($dobA) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="next" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+        <input id="dob_a" type="text" name="dob_a" value="<?= nshHopEsc($dobA) ?>" enterkeyhint="next" <?php nsh_date_input_attributes(); ?> required>
       </div>
       <div class="pcol">
         <h3>Người thứ hai</h3>
         <label for="name_b">Họ tên <span class="note">— không bắt buộc</span></label>
         <input id="name_b" type="text" name="name_b" value="<?= nshHopEsc($nameB) ?>" placeholder="Ví dụ: Minh" maxlength="100" enterkeyhint="next">
         <label for="dob_b">Ngày sinh (dương lịch)</label>
-        <input id="dob_b" type="text" name="dob_b" value="<?= nshHopEsc($dobB) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" data-date-input maxlength="10" enterkeyhint="go" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Nhập ngày/tháng/năm sinh, ví dụ 9/1/1991 hoặc 09/01/1991" required>
+        <input id="dob_b" type="text" name="dob_b" value="<?= nshHopEsc($dobB) ?>" enterkeyhint="go" <?php nsh_date_input_attributes(); ?> required>
       </div>
     </div>
     <button class="btn" type="submit">Xem độ hợp</button>

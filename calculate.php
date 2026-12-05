@@ -9,29 +9,7 @@ include 'helpers/Cycle.php';
 include 'helpers/Content.php';
 include 'lunar.php';
 
-/*
-|--------------------------------------------------------------------------
-| Hàm chuyển dd/mm/yyyy → Y-m-d (để xử lý nội bộ)
-|--------------------------------------------------------------------------
-*/
-
-function parseDateInput($dmy){
-    $parts = explode('/', trim($dmy));
-    if(count($parts) !== 3) return null;
-    $d = str_pad($parts[0], 2, '0', STR_PAD_LEFT);
-    $m = str_pad($parts[1], 2, '0', STR_PAD_LEFT);
-    $y = $parts[2];
-    $ymd = $y.'-'.$m.'-'.$d;
-    $dt = DateTime::createFromFormat('Y-m-d', $ymd);
-    if(!$dt || $dt->format('Y-m-d') !== $ymd) return null;
-    return $ymd;
-}
-
-/*
-|--------------------------------------------------------------------------
-| Hàm chuyển Y-m-d → dd/mm/yyyy (để hiển thị)
-|--------------------------------------------------------------------------
-*/
+require_once __DIR__ . '/helpers/DateInput.php';
 
 function formatDate($ymd){
     $parts = explode('-', $ymd);
@@ -51,7 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Chỉ nhận chuỗi ở các trường đơn và chặn dữ liệu quá lớn trước khi xử lý.
-$limits = ['full_name' => 200, 'nickname' => 100, 'solar_birth' => 20, 'document_birth' => 20, 'pinnacle_date' => 20];
+$dateLimit = NSH_DATE_INPUT_MAX_LENGTH * 3;
+$limits = ['full_name' => 200, 'nickname' => 100, 'solar_birth' => $dateLimit, 'document_birth' => $dateLimit, 'pinnacle_date' => 20];
 foreach ($limits as $field => $limit) {
     $value = $_POST[$field] ?? '';
     if (!is_string($value) || strlen($value) > $limit) {
@@ -66,8 +45,13 @@ $nickname     = trim($_POST['nickname']);
 $solar_raw    = $_POST['solar_birth'];
 $document_raw = trim($_POST['document_birth']);
 
-$solar_birth    = parseDateInput($solar_raw);
-$document_birth = $document_raw !== '' ? parseDateInput($document_raw) : null;
+$solar_birth    = nsh_parse_date_input($solar_raw);
+$document_birth = $document_raw !== '' ? nsh_parse_date_input($document_raw) : null;
+
+if (!$solar_birth || ($document_raw !== '' && !$document_birth)) {
+    http_response_code(422);
+    exit('Ngày sinh không hợp lệ. Vui lòng nhập theo thứ tự ngày, tháng, năm.');
+}
 
 // Ngày giấy tờ để trống → dùng ngày dương
 $document_birth_same_as_solar = $document_birth === null || $document_birth === $solar_birth;

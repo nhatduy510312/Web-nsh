@@ -1,15 +1,15 @@
 <?php
 
 require_once __DIR__ . '/Numerology.php';
+require_once __DIR__ . '/DateInput.php';
 require_once __DIR__ . '/BirthChart.php';
 require_once dirname(__DIR__) . '/lunar.php';
 
 function nsh_plan_parse_date(string $value, DateTimeImmutable $today): ?DateTimeImmutable {
-    if (!preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/D', $value, $parts)) return null;
-    [, $day, $month, $year] = $parts;
-    if (!checkdate((int)$month, (int)$day, (int)$year)) return null;
+    $iso = nsh_parse_date_input($value);
+    if ($iso === null) return null;
 
-    $date = $today->setDate((int)$year, (int)$month, (int)$day);
+    $date = new DateTimeImmutable($iso, $today->getTimezone());
     return $date <= $today ? $date : null;
 }
 

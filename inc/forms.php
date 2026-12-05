@@ -1,11 +1,17 @@
 <?php
+require_once dirname(__DIR__) . '/helpers/DateInput.php';
+
+function nsh_date_input_attributes() { ?>
+placeholder="dd/mm/yyyy" inputmode="numeric" spellcheck="false" data-date-input
+maxlength="<?= NSH_DATE_INPUT_MAX_LENGTH ?>" pattern="<?= NSH_DATE_INPUT_PATTERN ?>"
+title="Nhập ngày/tháng/năm, ví dụ 09/01/1991 hoặc 09011991"
+<?php }
+
 function nsh_date_field($id, $name, $label, $required = true, $autocomplete = 'off', $hint = '', $value = '') { ?>
   <div class="nsh-field">
     <label for="<?= nsh_esc($id) ?>"><?= nsh_esc($label) ?><?php if (!$required): ?> <small>Không bắt buộc</small><?php endif; ?></label>
     <input type="text" id="<?= nsh_esc($id) ?>" name="<?= nsh_esc($name) ?>"
-           value="<?= nsh_esc($value) ?>" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="<?= nsh_esc($autocomplete) ?>"
-           maxlength="10" data-date-input pattern="\d{1,2}/\d{1,2}/\d{4}"
-           title="Nhập ngày/tháng/năm, ví dụ 09/01/1991"<?= $required ? ' required' : '' ?><?= $hint !== '' ? ' aria-describedby="' . nsh_esc($hint) . '"' : '' ?>>
+           value="<?= nsh_esc($value) ?>" autocomplete="<?= nsh_esc($autocomplete) ?>" <?php nsh_date_input_attributes(); ?><?= $required ? ' required' : '' ?><?= $hint !== '' ? ' aria-describedby="' . nsh_esc($hint) . '"' : '' ?>>
   </div>
 <?php }
 
@@ -18,7 +24,7 @@ function nsh_personal_fields(string $prefix = '', array $values = []) {
            placeholder="Ví dụ Nguyễn Văn An" autocomplete="name" maxlength="100" enterkeyhint="next" required>
   </div>
   <?php nsh_date_field($prefix . 'solar-birth', 'solar_birth', 'Ngày sinh dương lịch', true, 'bday', $hint, $values['solar_birth'] ?? ''); ?>
-  <p class="nsh-form-hint nsh-field-wide" id="<?= nsh_esc($hint) ?>">Nhập ngày, tháng, năm theo thứ tự. Ví dụ 09/01/1991.</p>
+  <p class="nsh-form-hint nsh-field-wide" id="<?= nsh_esc($hint) ?>">Gõ 09011991 hoặc 09/01/1991. Dấu / tự hiện khi bạn rời ô.</p>
   <div class="nsh-field">
     <label for="<?= nsh_esc($prefix . 'nickname') ?>">Tên thường gọi <small>Không bắt buộc</small></label>
     <input id="<?= nsh_esc($prefix . 'nickname') ?>" type="text" name="nickname" value="<?= nsh_esc($values['nickname'] ?? '') ?>"

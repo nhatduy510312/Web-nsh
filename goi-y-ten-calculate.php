@@ -8,23 +8,7 @@ include 'helpers/Content.php';
 include 'lunar.php';
 require_once __DIR__ . '/inc/support.php';
 
-/*
-|--------------------------------------------------------------------------
-| Hàm chuyển đổi định dạng ngày (giống calculate.php)
-|--------------------------------------------------------------------------
-*/
-
-function parseDateInput($dmy){
-    $parts = explode('/', trim($dmy));
-    if(count($parts) !== 3) return null;
-    $d = str_pad($parts[0], 2, '0', STR_PAD_LEFT);
-    $m = str_pad($parts[1], 2, '0', STR_PAD_LEFT);
-    $y = $parts[2];
-    $ymd = $y.'-'.$m.'-'.$d;
-    $dt = DateTime::createFromFormat('Y-m-d', $ymd);
-    if(!$dt || $dt->format('Y-m-d') !== $ymd) return null;
-    return $ymd;
-}
+require_once __DIR__ . '/helpers/DateInput.php';
 
 function formatDate($ymd){
     $parts = explode('-', $ymd);
@@ -42,7 +26,7 @@ $solar_raw = $_POST['solar_birth'] ?? '';
 $gender    = ($_POST['gender'] ?? 'female') === 'male' ? 'male' : 'female';
 $gender_label = $gender === 'male' ? 'Nam' : 'Nữ';
 
-$solar_birth = parseDateInput($solar_raw);
+$solar_birth = nsh_parse_date_input($solar_raw);
 
 /*
 |--------------------------------------------------------------------------
