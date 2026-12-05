@@ -181,14 +181,12 @@ if($complete_counts){
 // Con số năm cá nhân = năm thế giới (rút gọn) + ngày sinh (rút gọn) + tháng sinh (rút gọn) → 1-9
 // Tính cho năm hiện tại, dùng ngày/tháng của ngày sinh dương lịch.
 $personal_year_number = null;
-$personal_year_world  = (int)date('Y');
+$personal_year_world  = (int)(new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('Y');
 if($solar_birth){
     $sp = explode('-', $solar_birth);
     $day   = (int)$sp[2];
     $month = (int)$sp[1];
-    $personal_year_number = reduceToSingle(
-        reduceToSingle($personal_year_world) + reduceToSingle($day) + reduceToSingle($month)
-    );
+    $personal_year_number = nsh_personal_year($day, $month, $personal_year_world);
 }
 
 /*

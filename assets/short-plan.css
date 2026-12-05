@@ -1,0 +1,56 @@
+.nsh-plan-page .nsh-main { padding-top: 28px; }
+.nsh-plan-result { max-width: 960px; margin-inline: auto; }
+.nsh-plan-header { margin-bottom: 22px; }
+.nsh-plan-header h1 { margin-bottom: .28em; }
+.nsh-plan-header p { margin-bottom: .4em; }
+.nsh-plan-meta { color: var(--muted); font-size: .875rem; }
+.nsh-plan-table {
+  width: 100%;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: left;
+}
+.nsh-plan-table :is(th, td) { padding: 15px 18px; vertical-align: top; }
+.nsh-plan-table thead th { border-bottom: 1px solid var(--line); color: var(--indigo); font-size: .875rem; }
+.nsh-plan-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.nsh-plan-table th[scope="row"] { width: 26%; font-size: .94rem; white-space: nowrap; }
+.nsh-plan-table .nsh-plan-priority { width: 24%; color: var(--ink); font-weight: 700; }
+.nsh-plan-table .nsh-plan-meta { display: block; font-weight: 400; margin-top: 4px; }
+.nsh-plan-table .nsh-plan-practice { display: block; margin-top: 3px; color: var(--ink-soft); }
+.nsh-plan-cell-label { display: none; }
+.nsh-plan-method { margin: 18px 0; color: var(--ink-soft); }
+.nsh-plan-method summary { cursor: pointer; font-weight: 600; color: var(--indigo); padding-block: 9px; }
+.nsh-plan-error { padding: 12px 16px; border-radius: 9px; background: #faece8; color: #7a332b; }
+.nsh-plan-page .nsh-plan-recalculate { max-width: 700px; margin: 26px auto 0; }
+.nsh-plan-page .nsh-plan-recalculate h2 { margin-top: 0; }
+
+@media (max-width: 670px) {
+  .nsh-plan-page .nsh-main { padding-top: 20px; }
+  .nsh-plan-table {
+    display: block;
+    border: 0;
+    background: transparent;
+  }
+  .nsh-plan-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .nsh-plan-table tbody { display: grid; gap: 12px; }
+  .nsh-plan-table tbody tr {
+    display: grid;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .nsh-plan-table tbody tr + tr > * { border-top: 0; }
+  .nsh-plan-table :is(th, td) { padding: 5px 3px; }
+  .nsh-plan-table th[scope="row"], .nsh-plan-table .nsh-plan-priority { width: auto; white-space: normal; }
+  .nsh-plan-cell-label { display: block; color: var(--muted); font-size: .875rem; font-weight: 500; }
+}

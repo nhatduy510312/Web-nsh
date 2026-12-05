@@ -44,6 +44,7 @@ $blogLastmod = nsh_latest_date(array_merge($articleDates, [
 nsh_url(NSH_BASE_URL . '/', nsh_file_lastmod(__DIR__ . '/index.php'));
 nsh_url(NSH_BLOG_URL, $blogLastmod);
 nsh_url(NSH_BASE_URL . '/goi-y-ten.php', nsh_file_lastmod(__DIR__ . '/goi-y-ten.php'));
+nsh_url(NSH_BASE_URL . '/ke-hoach-ngan-han.php', nsh_file_lastmod(__DIR__ . '/ke-hoach-ngan-han.php'));
 nsh_url(NSH_BASE_URL . '/hop.php', nsh_file_lastmod(__DIR__ . '/hop.php'));
 nsh_url(NSH_BASE_URL . '/gioi-thieu.php', nsh_file_lastmod(__DIR__ . '/gioi-thieu.php'));
 nsh_url(NSH_BASE_URL . '/chinh-sach-rieng-tu.php', nsh_file_lastmod(__DIR__ . '/chinh-sach-rieng-tu.php'));

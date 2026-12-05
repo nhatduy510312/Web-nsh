@@ -121,7 +121,7 @@
 }
 .nsh-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   margin-bottom: 19px;
@@ -165,7 +165,7 @@
 .nsh-person { min-width: 0; margin: 0; padding: 10px 13px 14px; border: 1px solid var(--line); border-radius: 10px; }
 .nsh-person legend { padding-inline: 4px; }
 .nsh-person .nsh-field + .nsh-field { margin-top: 11px; }
-.nsh-home .nsh-form-hint { margin: -5px 0 0; color: var(--muted); font-size: .875rem; }
+.nsh-page .nsh-form-hint { margin: -5px 0 0; color: var(--muted); font-size: .875rem; }
 .nsh-form-submit { width: 100%; margin-top: 13px; font-size: 1rem; min-height: 48px; }
 
 .nsh-home-reading { margin-top: clamp(37px, 6vw, 66px); }
@@ -225,6 +225,7 @@
   .nsh-privacy-note a { min-height: 38px; }
   .nsh-calculator { margin-top: 18px; padding: 14px; border-radius: 17px; }
   .nsh-calculator-card { padding: 12px; border-radius: 13px; }
+  .nsh-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nsh-form-grid { grid-template-columns: 1fr; }
   .nsh-home-creator { flex-wrap: wrap; }
 }

@@ -59,7 +59,7 @@ nsh_render_head([
 <section class="nsh-calculator" id="tra-cuu" aria-labelledby="nsh-calculator-title">
   <div class="nsh-calculator-intro">
     <h2 id="nsh-calculator-title">Công cụ tra cứu</h2>
-    <p>Chọn tra cứu cá nhân, xem độ hợp theo ngày sinh hoặc thử một tên gọi.</p>
+    <p>Tra cứu cá nhân, xem độ hợp, thử tên gọi hoặc xem kế hoạch ngắn hạn.</p>
     <div class="nsh-privacy-note">
       <p>Miễn phí · Không cần tài khoản</p>
       <a href="/chinh-sach-rieng-tu.php">Chính sách riêng tư</a>
@@ -70,23 +70,14 @@ nsh_render_head([
       <button type="button" role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="true">Cá nhân</button>
       <button type="button" role="tab" id="tab-hop" aria-controls="panel-hop" aria-selected="false" tabindex="-1">Độ hợp đôi</button>
       <button type="button" role="tab" id="tab-ten" aria-controls="panel-ten" aria-selected="false" tabindex="-1">Gợi ý đặt tên</button>
+      <button type="button" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1">Kế hoạch ngắn hạn</button>
     </div>
 
     <section class="nsh-tab-panel" id="panel-calc" aria-labelledby="heading-calc">
       <h3 id="heading-calc">Tra cứu theo tên và ngày sinh</h3>
       <form action="/calculate.php" method="post" data-nsh-event="calculation_started">
         <div class="nsh-form-grid">
-          <div class="nsh-field">
-            <label for="full-name">Họ và tên</label>
-            <input id="full-name" type="text" name="full_name" placeholder="Ví dụ Nguyễn Văn An" autocomplete="name" maxlength="100" enterkeyhint="next" required>
-          </div>
-          <?php nsh_date_field('solar-birth', 'solar_birth', 'Ngày sinh dương lịch', true, 'bday', 'solar-date-hint'); ?>
-          <p class="nsh-form-hint nsh-field-wide" id="solar-date-hint">Nhập ngày, tháng, năm theo thứ tự. Ví dụ 09/01/1991.</p>
-          <div class="nsh-field">
-            <label for="nickname">Tên thường gọi <small>Không bắt buộc</small></label>
-            <input id="nickname" type="text" name="nickname" placeholder="Ví dụ tên ở nhà" autocomplete="nickname" maxlength="100">
-          </div>
-          <?php nsh_date_field('document-birth', 'document_birth', 'Ngày sinh trên giấy tờ', false); ?>
+          <?php nsh_personal_fields(); ?>
           <div class="nsh-field nsh-field-wide">
             <label for="pinnacle-date">Ngày dùng để vẽ biểu đồ đỉnh cao</label>
             <select id="pinnacle-date" name="pinnacle_date">
@@ -124,6 +115,12 @@ nsh_render_head([
       <h3 id="heading-ten">Gợi ý đặt tên</h3>
       <p class="nsh-panel-description">Xem những số còn trống trong biểu đồ ngày sinh rồi thử tên gọi để đối chiếu.</p>
       <?php nsh_render_name_form(); ?>
+    </section>
+
+    <section class="nsh-tab-panel" id="panel-plan" aria-labelledby="heading-plan">
+      <h3 id="heading-plan">Kế hoạch ngắn hạn</h3>
+      <p class="nsh-panel-description">Xem ưu tiên và việc nên làm trong 1 hoặc 3 tháng tới theo các chỉ số của bạn.</p>
+      <?php nsh_render_short_plan_form(); ?>
     </section>
   </div>
 </section>

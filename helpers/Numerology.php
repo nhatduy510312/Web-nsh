@@ -60,3 +60,7 @@ function reduceToSingle($n){
     }
     return $n;
 }
+
+function nsh_personal_year(int $birthDay, int $birthMonth, int $year): int {
+    return reduceToSingle(reduceToSingle($year) + reduceToSingle($birthDay) + reduceToSingle($birthMonth));
+}
